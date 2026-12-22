@@ -122,10 +122,19 @@ body{padding:var(--st) var(--sr) 0 var(--sl)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);background:var(--field);z-index:6}
 .mast{top:var(--st)}
 footer{padding-bottom:calc(44px + var(--sb))}
+.pull{overscroll-behavior-y:contain}
+#ptr{display:flex;align-items:flex-end;justify-content:center;height:0;overflow:hidden;background:var(--tint);color:var(--dim);font-size:14px;font-weight:600}
+#ptr.back{transition:height .25s ease-out}
+#ptr>span{display:flex;align-items:center;gap:10px;height:64px;flex:none}
+#ptr svg{width:22px;height:22px;flex:none;color:var(--red);transform:rotate(calc(var(--p,0)*270deg))}
+#ptr circle{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:calc(var(--p,0)*42) 60}
+#ptr.on svg{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(630deg)}}
+@media(prefers-reduced-motion:reduce){#ptr.on svg{animation-duration:3s}#ptr.back{transition:none}}
 .app .top{display:none}.app body{-webkit-tap-highlight-color:#0001}
 </style><script>if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)document.documentElement.classList.add('app')</script></head><body>
 <div class="top"><div class="in"><span id="today">국내외 맨유 뉴스</span><button id="more" hidden>새 기사 불러오기</button></div></div>
 <header class="mast"><div class="in"><h1><a href="#home" aria-label="맨유 데일리"><span class="logo"><b>맨유</b>DAILY</span></a></h1><nav id="nav" aria-label="분야"></nav><input id="q" type="search" placeholder="기사 검색" aria-label="기사 검색"></div></header>
+<div id="ptr"><span><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5"/></svg><b id="pt" role="status"></b></span></div>
 <section class="strip" aria-label="순위와 경기"><div class="in" id="strip"></div></section>
 <div id="st" role="status"></div>
 <main id="main"></main>
@@ -135,6 +144,7 @@ footer{padding-bottom:calc(44px + var(--sb))}
 <p>기사의 저작권은 각 매체에 있습니다. 맨체스터 유나이티드나 방송사와 관련이 없는 비공식 페이지입니다. 대표 사진은 기사 속 장면이 아닌 자료사진입니다.</p>
 </div></div></footer>
 <script>{
+const me=document.currentScript;
 // ===== 매일 갱신하는 데이터 =====
 const E='https://www.espn.com/soccer/report/_/gameId/',S='https://www.skysports.com/football/news/';
 // 순위와 경기 정보를 확인한 날짜(한국 시간), 순위, 승점, 승, 무, 패, 한 줄 설명
@@ -298,9 +308,44 @@ JSON 배열만 답하세요. 각 항목: {"title":"원제목","ko":"영어 기�
   }
   b.disabled=false;b.textContent='새 기사 불러오기';
 }
+// 맨 위에서 아래로 당겨 새로고침. go가 끝날 때까지 로딩 표시를 둔다
+function pull(go,busyText){
+  const box=$('ptr'),txt=$('pt'),MIN=64;let y0=null,x0=0,h=0,mode=0,busy=false;
+  document.documentElement.classList.add('pull');
+  const set=v=>{h=v;box.style.height=v+'px';box.style.setProperty('--p',Math.min(1,v/MIN))},label=t=>{if(txt.textContent!==t)txt.textContent=t};
+  addEventListener('touchstart',e=>{mode=0;y0=!busy&&e.touches.length===1&&scrollY<=0?e.touches[0].clientY:null;x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchmove',e=>{
+    if(y0===null)return;const dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;
+    if(!mode){if(e.touches.length>1||dy<=0||Math.abs(dx)>dy||!e.cancelable){y0=null;return}mode=1;box.classList.remove('back')}
+    if(e.cancelable)e.preventDefault();
+    set(Math.max(0,Math.min(110,dy*.5)));label(h>=MIN?'놓으면 새로고침':'당겨서 새로고침');
+  },{passive:false});
+  const end=async e=>{
+    if(!mode||y0===null)return;y0=null;mode=0;box.classList.add('back');
+    if(e.type==='touchcancel'||h<MIN){set(0);label('');return}
+    busy=true;set(MIN);box.classList.add('on');label(busyText);
+    try{await Promise.all([go(),new Promise(f=>setTimeout(f,700))])}finally{busy=false;box.classList.remove('on');set(0);label('')}
+  };
+  addEventListener('touchend',end);addEventListener('touchcancel',end);
+}
+// 설치한 앱: 사이트에 새로 올라온 기사가 있으면 다시 열고, 없으면 알려 준다
+async function reloadNew(){
+  try{
+    const r=await fetch('./?r='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout?.(12000)});if(!r.ok)throw 0;
+    const t=await r.text();if(!t.includes('id="ptr"'))throw 0;
+    if(!t.includes(me.textContent)){try{sessionStorage.setItem('mu.seen',JSON.stringify(BASE.map(a=>a.u)))}catch{}location.reload();return new Promise(()=>{})}
+    say('새로 올라온 기사가 없습니다. 기사는 매일 아침 7시쯤 올라옵니다.');
+  }catch{say(navigator.onLine===false?'인터넷에 연결되어 있지 않습니다. 마지막으로 받은 기사를 보여드립니다.':'새로고침하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}
+}
+if(document.documentElement.classList.contains('app')){
+  pull(reloadNew,'새 기사를 확인하는 중');
+  try{const s=JSON.parse(sessionStorage.getItem('mu.seen'));sessionStorage.removeItem('mu.seen');
+    if(s){const n=BASE.filter(a=>!s.includes(a.u)).length;say(n?`새 기사 ${n}건이 올라왔습니다.`:'최신 내용으로 바꿨습니다.')}}catch{}
+}
 (async()=>{try{
   const sample=await window.claude?.use('sample');if(!sample||!(await sample.limits()).webSearch)return;
   $('more').hidden=false;$('more').onclick=()=>fetchNew(sample);
+  pull(()=>fetchNew(sample),'Claude가 새 기사를 찾는 중');
 }catch{}})();
 }
 if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
