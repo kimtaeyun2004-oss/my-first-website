@@ -3,10 +3,13 @@
 <title>맨유 데일리</title>
 <meta name="claude:search" content="맨체스터 유나이티드 관련 국내외 기사를 한곳에 모아 한국어 요약과 원문 링크로 보여주는 뉴스 사이트. 방송사 스포츠 뉴스처럼 경기 결과 띠, 올드 트래퍼드 사진이 있는 대표 기사, 최신 뉴스, 분야별 지면으로 나뉜다. 검색하고, 분야와 언어로 거르고, 기사를 저장한다. Manchester United news site, football news aggregator.">
 <meta name="description" content="맨체스터 유나이티드 국내외 기사를 한국어 요약과 함께 모아 보는 비공식 뉴스 페이지">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c4091a" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#a30a18" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="맨유 데일리"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="맨유 데일리"><meta property="og:type" content="website"><meta property="og:image" content="https://kimtaeyun2004-oss.github.io/my-first-website/old-trafford.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c4091a'/%3E%3Cpath d='M7 24V8h4l5 8 5-8h4v16h-4v-9l-5 8-5-8v9z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141112);--ink:light-dark(#141112,#f4f0f0);--dim:light-dark(#645d5e,#aea5a6);--line:light-dark(#dedada,#383132);--tint:light-dark(#f5f3f3,#1e191a);--red:light-dark(#c4091a,#ff6b72);--field:light-dark(#c4091a,#a30a18);--f:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -113,7 +116,14 @@ footer .in>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14
 .wide,.cols,footer .in>div{grid-template-columns:minmax(0,1fr)}
 .front{padding-top:0}.pic{margin-inline:-16px}.pic figcaption{padding-inline:16px}.lead .s{font-size:16px}
 .rows article{grid-template-columns:minmax(0,1fr);gap:4px;padding:17px 0}.rows .d span{display:inline;margin-left:8px}.rows .d{font-size:14px}.rows h3{font-size:18px}}
-</style></head><body>
+/* 홈 화면에 설치한 앱: 시계와 노치 자리를 비우고 빨간 띠로 채운다 */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+body{padding:var(--st) var(--sr) 0 var(--sl)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);background:var(--field);z-index:6}
+.mast{top:var(--st)}
+footer{padding-bottom:calc(44px + var(--sb))}
+.app .top{display:none}.app body{-webkit-tap-highlight-color:#0001}
+</style><script>if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)document.documentElement.classList.add('app')</script></head><body>
 <div class="top"><div class="in"><span id="today">국내외 맨유 뉴스</span><button id="more" hidden>새 기사 불러오기</button></div></div>
 <header class="mast"><div class="in"><h1><a href="#home" aria-label="맨유 데일리"><span class="logo"><b>맨유</b>DAILY</span></a></h1><nav id="nav" aria-label="분야"></nav><input id="q" type="search" placeholder="기사 검색" aria-label="기사 검색"></div></header>
 <section class="strip" aria-label="순위와 경기"><div class="in" id="strip"></div></section>
@@ -292,4 +302,9 @@ JSON 배열만 답하세요. 각 항목: {"title":"원제목","ko":"영어 기�
   const sample=await window.claude?.use('sample');if(!sample||!(await sample.limits()).webSearch)return;
   $('more').hidden=false;$('more').onclick=()=>fetchNew(sample);
 }catch{}})();
-}</script></body></html>
+}
+if('serviceWorker' in navigator&&/(^|\.)github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+// 설치한 앱은 새로고침 단추가 없으니, 30분 넘게 닫아 뒀다가 열면 새 기사를 다시 받는다
+if(document.documentElement.classList.contains('app')){let away=0;
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>18e5)location.reload()})}
+</script></body></html>
