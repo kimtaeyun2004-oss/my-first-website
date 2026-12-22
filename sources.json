@@ -1,0 +1,136 @@
+{
+ "about": "축구 기사를 고를 때 참고하는 기자와 매체의 공신력 기준. 팬들이 정리한 순위이며 공식 평가가 아니다.",
+ "scale": {
+  "0": "구단 공식 발표",
+  "1": "적중률 90% 이상",
+  "2": "70~89%",
+  "3": "40~69%",
+  "4": "40% 미만"
+ },
+ "sources": {
+  "wsg2022": {
+   "title": "PL 구단 별 언론사 공신력 정리 (2022년 표)",
+   "url": "https://worldsoccergallery.tistory.com/2",
+   "read": "2026-12-22"
+  },
+  "inven2017": {
+   "title": "주요 유럽 언론사 및 기자별 공신력 총정리 (2017.12)",
+   "url": "https://m.inven.co.kr/board/fifaonline4/3145/35011",
+   "read": "2026-12-22",
+   "note": "적중률을 위 단계로 바꿔 적음. 2022년 표에 없는 이름에만 사용"
+  }
+ },
+ "unread": [
+  "https://www.fmkorea.com/2820564418",
+  "https://theqoo.net/wsoccer/3562285362",
+  "https://gall.dcinside.com/mgallery/board/view/?id=unitedapp&no=1848300"
+ ],
+ "rules": [
+  "기자 이름이 있으면 매체보다 기자의 단계를 먼저 쓴다",
+  "다른 보도를 옮긴 기사는 처음 보도한 기자나 매체의 단계를 쓴다",
+  "구단별 단계가 공통 단계보다 우선한다",
+  "표에 없으면 '모름'이며 높은 단계로 보지 않는다",
+  "표가 오래됐으므로 소속이 바뀐 기자는 이름으로만 판단한다"
+ ],
+ "common": {
+  "reporters": [
+   {"name": "데이비드 온스테인", "en": "David Ornstein", "outlet": "디 애슬레틱", "tier": 1, "src": "wsg2022"},
+   {"name": "파브리지오 로마노", "en": "Fabrizio Romano", "tier": 1, "src": "wsg2022"},
+   {"name": "크리스토프 테루어", "en": "Kristof Terreur", "tier": 1, "src": "wsg2022"},
+   {"name": "마이크 베르바이", "en": "Mike Verweij", "outlet": "데 텔레흐라프", "tier": 1, "src": "wsg2022", "note": "아약스 관련"},
+   {"name": "세바스티안 베슬링", "en": "Sebastian Weßling", "outlet": "푼케 스포츠", "tier": 1, "src": "wsg2022", "note": "도르트문트 관련"},
+   {"name": "모하메드 부합시", "en": "Mohamed Bouhafsi", "outlet": "RMC 스포츠", "tier": 1, "src": "wsg2022"}
+  ],
+  "outlets": []
+ },
+ "clubs": {
+  "manutd": {
+   "name": "맨체스터 유나이티드",
+   "reporters": [
+    {"name": "하워드 너스", "en": "Howard Nurse", "outlet": "BBC", "tier": 1, "src": "wsg2022"},
+    {"name": "사이먼 스톤", "en": "Simon Stone", "outlet": "BBC", "tier": 1, "src": "wsg2022"},
+    {"name": "존 퍼시", "en": "John Percy", "outlet": "텔레그래프", "tier": 1, "src": "wsg2022"},
+    {"name": "제임스 더커", "en": "James Ducker", "outlet": "텔레그래프", "tier": 1, "src": "wsg2022"},
+    {"name": "사이먼 피치", "en": "Simon Peach", "outlet": "PA", "tier": 1, "src": "wsg2022"},
+    {"name": "앤디 미튼", "en": "Andy Mitten", "outlet": "디 애슬레틱", "tier": 1, "src": "wsg2022"},
+    {"name": "제임스 쿠퍼", "en": "James Cooper", "outlet": "스카이스포츠", "tier": 1, "src": "wsg2022"},
+    {"name": "헨리 윈터", "en": "Henry Winter", "tier": 1, "src": "wsg2022", "note": "2024년 더 타임스를 떠남"},
+    {"name": "앨런 닉슨", "en": "Alan Nixon", "tier": 1, "src": "wsg2022", "note": "유스 소식만"},
+    {"name": "마이크 키건", "en": "Mike Keegan", "outlet": "데일리 메일", "tier": 1, "src": "inven2017"},
+    {"name": "콘스탄틴 에크너", "en": "Constantin Eckner", "tier": 2, "src": "wsg2022"},
+    {"name": "잔루카 디 마르지오", "en": "Gianluca Di Marzio", "tier": 2, "src": "wsg2022"},
+    {"name": "사무엘 럭허스트", "en": "Samuel Luckhurst", "tier": 2, "src": "wsg2022", "note": "이적 소식은 3단계로 봄"},
+    {"name": "프레드릭 필트베트", "en": "Fredrik Filtvedt", "outlet": "다그블라데트", "tier": 2, "src": "wsg2022"},
+    {"name": "줄리앙 메이나르", "en": "Julien Maynard", "outlet": "텔레풋", "tier": 2, "src": "wsg2022"},
+    {"name": "앤디 버튼", "en": "Andy Burton", "outlet": "스카이스포츠", "tier": 2, "src": "wsg2022"},
+    {"name": "폴 허스트", "en": "Paul Hirst", "outlet": "더 타임스", "tier": 2, "src": "wsg2022"},
+    {"name": "모이 요렌스", "en": "Moi Llorens", "outlet": "ESPN", "tier": 2, "src": "wsg2022"},
+    {"name": "미겔 델라니", "en": "Miguel Delaney", "outlet": "인디펜던트", "tier": 2, "src": "inven2017"},
+    {"name": "제이슨 버트", "en": "Jason Burt", "outlet": "텔레그래프", "tier": 2, "src": "inven2017"},
+    {"name": "스튜어트 매티슨", "en": "Stuart Mathieson", "outlet": "맨체스터 이브닝 뉴스", "tier": 2, "src": "inven2017"},
+    {"name": "마이크 맥그라스", "en": "Mike McGrath", "outlet": "텔레그래프", "tier": 3, "src": "wsg2022"},
+    {"name": "로리 휘트웰", "en": "Laurie Whitwell", "outlet": "디 애슬레틱", "tier": 3, "src": "wsg2022"},
+    {"name": "롭 도슨", "en": "Rob Dawson", "outlet": "ESPN", "tier": 3, "src": "wsg2022"},
+    {"name": "얀 오게 피오르토프트", "en": "Jan Aage Fjortoft", "tier": 3, "src": "wsg2022"},
+    {"name": "제이미 잭슨", "en": "Jamie Jackson", "outlet": "가디언", "tier": 3, "src": "wsg2022"},
+    {"name": "크리스티안 폴크", "en": "Christian Falk", "outlet": "빌트", "tier": 3, "src": "wsg2022"},
+    {"name": "다니엘 테일러", "en": "Daniel Taylor", "outlet": "디 애슬레틱", "tier": 3, "src": "wsg2022", "note": "2단계에 가까움"},
+    {"name": "마크 오그덴", "en": "Mark Ogden", "outlet": "ESPN", "tier": 3, "src": "wsg2022", "note": "2단계에 가까움"},
+    {"name": "데이비드 맥도넬", "en": "David McDonnell", "outlet": "데일리 미러", "tier": 3, "src": "inven2017"},
+    {"name": "이안 레이디먼", "en": "Ian Ladyman", "outlet": "데일리 메일", "tier": 3, "src": "inven2017"},
+    {"name": "샘 필거", "en": "Sam Pilger", "tier": 4, "src": "wsg2022"},
+    {"name": "데이비드 아모얄", "en": "David Amoyal", "tier": 4, "src": "wsg2022"},
+    {"name": "카베 솔헤콜", "en": "Kaveh Solhekol", "outlet": "스카이스포츠", "tier": 4, "src": "wsg2022"},
+    {"name": "던컨 캐슬", "en": "Duncan Castles", "tier": 4, "src": "wsg2022"},
+    {"name": "제임스 롭슨", "en": "James Robson", "tier": 4, "src": "wsg2022"},
+    {"name": "리처드 키스", "en": "Richard Keys", "outlet": "beIN 스포츠", "tier": 4, "src": "wsg2022"},
+    {"name": "니콜로 스키라", "en": "Nicolò Schira", "tier": 4, "src": "wsg2022"},
+    {"name": "닐 커스티스", "en": "Neil Custis", "outlet": "더 선", "tier": 4, "src": "inven2017"}
+   ],
+   "outlets": [
+    {"name": "맨유 공식 홈페이지", "en": "manutd.com", "tier": 0, "src": "wsg2022"},
+    {"name": "BBC", "en": "BBC", "tier": 1, "src": "wsg2022"},
+    {"name": "PA", "en": "PA Media", "tier": 1, "src": "wsg2022"},
+    {"name": "맨체스터 이브닝 뉴스", "en": "Manchester Evening News", "tier": 1, "src": "wsg2022", "note": "구단 내부 소식만 1단계, 이적 기사는 4단계"},
+    {"name": "텔레그래프", "en": "The Telegraph", "tier": 2, "src": "wsg2022"},
+    {"name": "디 애슬레틱", "en": "The Athletic", "tier": 2, "src": "wsg2022"},
+    {"name": "슈포르트1", "en": "Sport1", "tier": 2, "src": "wsg2022"},
+    {"name": "키커", "en": "Kicker", "tier": 2, "src": "wsg2022"},
+    {"name": "데 텔레흐라프", "en": "De Telegraaf", "tier": 2, "src": "wsg2022"},
+    {"name": "디 마르지오", "en": "gianlucadimarzio.com", "tier": 2, "src": "wsg2022"},
+    {"name": "루어 나흐리히텐", "en": "Ruhr Nachrichten", "tier": 2, "src": "wsg2022", "note": "도르트문트 관련"},
+    {"name": "카데나 세르", "en": "Cadena SER", "tier": 2, "src": "wsg2022"},
+    {"name": "가디언", "en": "The Guardian", "tier": 3, "src": "wsg2022"},
+    {"name": "빌트", "en": "Bild", "tier": 3, "src": "wsg2022"},
+    {"name": "더 타임스", "en": "The Times", "tier": 3, "src": "wsg2022"},
+    {"name": "카날플뤼스", "en": "Canal+", "tier": 3, "src": "wsg2022"},
+    {"name": "르 파리지앵", "en": "Le Parisien", "tier": 3, "src": "wsg2022"},
+    {"name": "오 조구", "en": "O Jogo", "tier": 3, "src": "wsg2022"},
+    {"name": "스카이스포츠", "en": "Sky Sports", "tier": 3, "src": "wsg2022"},
+    {"name": "골닷컴", "en": "GOAL", "tier": 3, "src": "inven2017"},
+    {"name": "ESPN", "en": "ESPN", "tier": 4, "src": "wsg2022", "note": "2017년 표는 84%로 높게 봄. ESPN 기자는 기자 단계를 먼저 씀"},
+    {"name": "데일리 메일", "en": "Daily Mail", "tier": 4, "src": "wsg2022"},
+    {"name": "토크스포츠", "en": "talkSPORT", "tier": 4, "src": "wsg2022"},
+    {"name": "더 선", "en": "The Sun", "tier": 4, "src": "wsg2022"},
+    {"name": "인디펜던트", "en": "The Independent", "tier": 4, "src": "wsg2022"},
+    {"name": "미러", "en": "The Mirror", "tier": 4, "src": "wsg2022"},
+    {"name": "메트로", "en": "Metro", "tier": 4, "src": "wsg2022"},
+    {"name": "익스프레스", "en": "Daily Express", "tier": 4, "src": "wsg2022"},
+    {"name": "데일리 스타", "en": "Daily Star", "tier": 4, "src": "wsg2022"},
+    {"name": "컷오프사이드", "en": "CaughtOffside", "tier": 4, "src": "wsg2022"},
+    {"name": "스포츠 위트니스", "en": "Sport Witness", "tier": 4, "src": "wsg2022"},
+    {"name": "마르카", "en": "Marca", "tier": 4, "src": "wsg2022"},
+    {"name": "아스", "en": "AS", "tier": 4, "src": "wsg2022"},
+    {"name": "스포르트", "en": "Sport", "tier": 4, "src": "wsg2022"},
+    {"name": "문도 데포르티보", "en": "Mundo Deportivo", "tier": 4, "src": "wsg2022"},
+    {"name": "엘 치링기토", "en": "El Chiringuito", "tier": 4, "src": "wsg2022"},
+    {"name": "돈 발롱", "en": "Don Balón", "tier": 4, "src": "wsg2022"},
+    {"name": "투토메르카토웹", "en": "Tuttomercatoweb", "tier": 4, "src": "wsg2022", "note": "이름에 투토나 메르카토가 들어간 이탈리아 매체 전체"},
+    {"name": "야후 스포츠", "en": "Yahoo Sports", "tier": 4, "src": "inven2017"},
+    {"name": "팀토크", "en": "TEAMtalk", "tier": 4, "src": "inven2017"},
+    {"name": "트라이벌 풋볼", "en": "Tribal Football", "tier": 4, "src": "inven2017"},
+    {"name": "90min", "en": "90min", "tier": 4, "src": "inven2017"}
+   ]
+  }
+ }
+}

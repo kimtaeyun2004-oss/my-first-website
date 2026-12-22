@@ -268,7 +268,7 @@ async function fetchNew(sample){
   const b=$('more');b.disabled=true;b.textContent='찾는 중';say('Claude가 새 기사를 찾고 있습니다. 1분 정도 걸릴 수 있습니다.');
   try{
     const today=day();
-    const r=await sample(`오늘은 ${today}입니다. 웹을 검색해 맨체스터 유나이티드 남자 1군 관련 최신 기사(최근 3일 우선)를 한국어 매체와 영어 매체에서 모두 찾아 최대 12건 고르세요. 한국어와 영어로 각각 검색하세요. 목록 페이지나 위키, 영상은 빼고 개별 기사만 넣으세요. 검색 결과에 실제로 나온 주소와 제목만 쓰고, 날짜를 모르면 date를 빈 문자열로 두세요. 요약은 검색으로 확인한 사실만 직접 쓴 한국어 한두 문장이어야 합니다.
+    const r=await sample(`오늘은 ${today}입니다. 웹을 검색해 맨체스터 유나이티드 남자 1군 관련 최신 기사(최근 3일 우선)를 한국어 매체와 영어 매체에서 모두 찾아 최대 12건 고르세요. 한국어와 영어로 각각 검색하세요. 목록 페이지나 위키, 영상은 빼고 개별 기사만 넣으세요. 이적설과 소문은 처음 보도한 기자나 매체를 기준으로 BBC, PA, 디 애슬레틱, 텔레그래프, 데이비드 온스테인, 파브리지오 로마노를 먼저 고르고, 더 선, 미러, 데일리 메일, 메트로, 익스프레스, 데일리 스타, 토크스포츠, 컷오프사이드에서만 나온 이적설은 넣지 마세요. 검색 결과에 실제로 나온 주소와 제목만 쓰고, 날짜를 모르면 date를 빈 문자열로 두세요. 요약은 검색으로 확인한 사실만 직접 쓴 한국어 한두 문장이어야 합니다.
 JSON 배열만 답하세요. 각 항목: {"title":"원제목","ko":"영어 기사면 한국어 제목, 한국어 기사면 빈 문자열","url":"https://...","source":"매체명","date":"YYYY-MM-DD 또는 빈 문자열","cat":"경기|이적|감독·선수|구단","lang":"ko|en","summary":"요약","rumor":구단이 발표하지 않은 이적설이나 소문이면 true}`,{webSearch:true});
     const src=new Map((r.sources||[]).map(s=>[norm(s.url),s]));src.delete('');
     let items=[];try{items=JSON.parse(r.text.slice(r.text.indexOf('['),r.text.lastIndexOf(']')+1))}catch{}
