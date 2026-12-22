@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>맨유 기사 모음</title>
+<meta name="claude:search" content="맨체스터 유나이티드 관련 국내외 기사를 한곳에 모아 한국어 요약과 원문 링크로 보여주는 뉴스 페이지. 주제와 언어로 거르고, 검색하고, 기사를 저장하고, 버튼으로 새 기사를 불러온다. 빨간 바탕에 축구 머플러 모양 제목과 최근 경기 결과가 있다. Manchester United news aggregator, football news feed.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171213);--ink:light-dark(#1a1214,#f5eeee);--dim:light-dark(#655a5c,#b9abad);--line:light-dark(#ddd3d4,#3b3032);--red:light-dark(#c8101c,#ff7a7d);--field:light-dark(#c8101c,#94101a);--chip:light-dark(#f5eeee,#2a2022)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+h1,.big,h2{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:var(--field);color:#fff;padding-block:28px 32px}
+.hero :focus-visible{outline-color:#fff}
+/* 머플러 */
+.scarf{display:flex;height:clamp(84px,13vw,132px);filter:drop-shadow(0 8px 0 #0003);transform:rotate(-1.2deg);margin-inline:max(10px,3vw)}
+.fr{width:clamp(12px,3vw,34px);background:repeating-linear-gradient(#fff 0 5px,#0000 5px 9px)}
+.bars{width:clamp(34px,13vw,190px);background:repeating-linear-gradient(90deg,#16100f 0 11px,#fff 11px 20px)}
+.scarf h1{flex:1;display:grid;place-items:center;color:#16100f;font-size:clamp(30px,7.2vw,76px);white-space:nowrap;background:repeating-linear-gradient(90deg,#0000 0 3px,#0000000d 3px 4px),repeating-linear-gradient(#0000 0 4px,#0000000a 4px 5px),#fff}
+.now{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(24px,5vw,72px);margin-top:34px;align-items:end}
+.now p{margin:0}
+.big{font-size:clamp(36px,6.4vw,68px);margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.games{list-style:none;margin:0;padding:0}
+.games li{border-top:1px solid #ffffff66}
+.games a{display:grid;grid-template-columns:4.6em 1fr auto 2.2em;gap:10px;align-items:center;min-height:44px;text-decoration:none}
+.games a:hover b{text-decoration:underline}
+.games span:last-child{text-align:right;font-weight:700}
+.bar{padding-block:24px 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,button{font:inherit;color:inherit;min-height:44px;border-radius:6px}
+input{flex:1 1 220px;font-size:16px;padding:0 14px;background:var(--bg);border:1px solid var(--dim)}
+button{cursor:pointer;border:0;padding:0 15px;background:var(--chip)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#more{background:var(--field);color:#fff;font-weight:700}
+#more:disabled{opacity:.6;cursor:progress}
+.tabs{margin-top:10px}
+#st{color:var(--dim);font-size:14px;margin:12px 0 0}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);padding-bottom:48px}
+article{border-top:1px solid var(--line);padding:20px 0;display:flex;flex-direction:column}
+article:first-child{grid-column:1/-1;border-top:4px solid var(--red);padding-block:22px 28px}
+article:first-child h2{font-size:clamp(26px,4.2vw,44px)}
+article:first-child .s{font-size:17px;max-width:62ch}
+h2{font-family:inherit;font-weight:700;font-size:20px;line-height:1.35}
+article:first-child h2{line-height:1.2}
+h2 a{text-decoration:none}h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.m{font-size:14px;color:var(--dim);margin:0 0 6px}.m b{color:var(--red)}
+.o{font-size:14px;color:var(--dim);margin:6px 0 0}
+.s{margin:8px 0 10px;max-width:60ch}
+.k{margin-top:10px;align-self:flex-start;font-size:14px}
+.none{grid-column:1/-1;padding:40px 0;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:14px;color:var(--dim)}
+footer p{margin:0 0 6px;max-width:75ch}
+@media(max-width:760px){.now,#list{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="hero">
+<div class="scarf"><i class="fr"></i><i class="bars"></i><h1>맨유 기사 모음</h1><i class="bars"></i><i class="fr"></i></div>
+<div class="in now">
+<div><p>프리미어리그 16경기까지, 2승 5무 9패</p><p class="big">20위, 승점 11</p>
+<p>잔류권과 2점 차. 다음 경기는 영국 시간 12월 27일(일) 16:30 노팅엄 포레스트와의 홈경기입니다. 한국 시간으로는 28일(월) 01:30입니다.</p></div>
+<ul class="games" id="games" aria-label="12월 경기 결과"></ul>
+</div></header>
+<main class="in">
+<div class="bar">
+<div class="row"><input id="q" type="search" placeholder="선수, 팀, 매체 검색" aria-label="기사 검색"><button id="more" hidden>새 기사 불러오기</button></div>
+<div class="row tabs" id="cats" role="group" aria-label="주제"></div>
+<div class="row tabs" id="langs" role="group" aria-label="언어"></div>
+<p id="st" role="status"></p>
+</div>
+<div id="list"></div>
+</main>
+<footer><div class="in">
+<p>순위와 경기 정보는 2026년 12월 22일 기준이며 자동으로 바뀌지 않습니다. 경기 날짜는 현지 기준, 기사 날짜는 대부분 한국 시간 기준입니다.</p>
+<p>요약은 Claude가 웹 검색 결과를 바탕으로 쓴 것이라 원문과 다를 수 있습니다. 영어 기사의 한국어 제목도 Claude가 옮겼습니다. 요약이 없는 기사는 제목만 확인한 것입니다. ‘미확인 보도’는 구단이 발표하지 않은 이적설이나 소문입니다.</p>
+<p>기사의 저작권은 각 매체에 있습니다. 맨체스터 유나이티드의 공식 페이지가 아닙니다.</p>
+</div></footer>
+<script>{
+const E='https://www.espn.com/soccer/report/_/gameId/',S='https://www.skysports.com/football/news/';
+const GAMES=[['12월 20일','아스널 원정','2-3','패','401879204'],['12월 13일','크리스털 팰리스 원정','1-2','패','401879207'],['12월 5일','코번트리 홈','3-1','승','401879210'],['12월 2일','뉴캐슬 원정','1-2','패','401879217']];
+// [정렬용 날짜, 표시 날짜, 주제, 언어, 매체, 원제목, 한국어 제목, 요약, 주소, 이적설]
+const U='날짜 미확인';
+const BASE=[
+["2026-12-22T11:33","12월 22일","경기","ko","글로벌이코노믹","벼랑 끝 맨유, 잔류 확률 12%…숫자가 뿜는 경고등과 라커룸의 항변","","","https://news.google.com/rss/articles/CBMigwFBVV95cUxORjJIYTRnYXM5TTZaX3NTcUFzczNQZkdOTW0tWGNoa24zczZxVE5IUXNFeU00RGtlOWJ3LWxOcmRJRVhNUG9GQ2VOdlNrNHd5RTBxcktOY2t0amR2YzlDanNRTkpMT3BBNjZXYVpVbFdfcHNQUnpWSUtkZmtROVctZXpMbw",0],
+["2026-12-22T11:29","12월 22일","이적","ko","머니투데이","독일에선 '황제', 영국에선 '구세주' 되나...강등 공포 덮친 맨유, 김민재 429억 영입 검토→유럽 9팀 관심 폭발","","","https://news.google.com/rss/articles/CBMiakFVX3lxTE5hb3BxcnhaWUdJTTUxQjBFVHNwQVkxbXhlYnZwRC1pYzlmVzg5TjhMSkNiT3gyU0d2VEd3UE16ZWc5aGgtdnlYOFpZNHQ4b3ozNEtwOVNlTnVWYy1QbEpod2w1cmt2TU8tZ0HSAW9BVV95cUxNV0xueGI4VmRtWGxFUFNHc2wyNjBCQ09vdllUckl4V0lUWm9MaU1lWVN1cF82VnJObkMwVXpmdm52VlQ0OWpqLTJrVkVtSGIyZXhzT3M0V0toSWR3RWtsdm9DU0YyeEFSZU9SenptNjg",1],
+["2026-12-22T09:55","12월 22일","감독·선수","ko","연합뉴스","아르헨서 뭉친 '못생긴 놈·착한 놈·나쁜 놈' 맨유 3총사","","","https://news.google.com/rss/articles/CBMiW0FVX3lxTFA2UnhRb3g1ZEdGWTlHWWJrT1VGNE8wcThVcE1MekFTZ3B6OWJOdVc5N2FabE1WdVJuSnNDZVJNbnB1RnZCU2pORm43aXZGMEEyUlZMUWp4dDV1aE0",0],
+["2026-12-22T09:08","12월 22일","감독·선수","ko","뉴스핌","미국 축구대표팀, 맨유로 떠난 포체티노 후임으로 마르티네스 선임","","","https://news.google.com/rss/articles/CBMiXEFVX3lxTFBYcXBRU3ZyaHFISGczcUl0VjN2NUxacW1OX0UxbDlsTUwtWW5wbnJMWGoxRUVCeU9uTnZLUGRwRzJBRzhVX0lHZ1VNSHQ4aGpIUWJMSWpzUzJsbFU5",0],
+["2026-12-22T08:42","12월 22일","이적","ko","일간스포츠","‘EPL 최하위’ 맨유, 1월 3포지션 영입 착수…마테타·라움·베이가 등 거론","","","https://news.google.com/rss/articles/CBMiW0FVX3lxTFBPc2RieFk3dFhIbW9TeS0waU92ZmxuYzhMbnVhWVJQaUdaV1hYaU9OeS1KYmZGbmNFcGQ4NUJST2M0Z3dxTG8zVkg0QzktU2lwcWtzTWFrdURRdFU",1],
+["2026-12-22T05:08","12월 22일","이적","ko","인터풋볼","맨시티 전설이 맨유 구세주로 온다?....꼴찌 추락→수비 보강 위해 32살 스톤스 영입 도전! \"인터밀란은 판매 가능\"","","","https://news.google.com/rss/articles/CBMidEFVX3lxTE9LV2pvdnN4ZUwyNzFCSjc4UmJLRDdXMWFqQmxld0N4ZkJqNEhEX0ZSZENnSkF4MDNmT1pqZG04c1ZSamNxZVJoNEhha3AtYl9sbXRtckRROFF0Um5rQ1NNNi1iWUpteFBSQ0NEMHEwOUhCbjV5",1],
+["2026-12-21T16:03","12월 21일","경기","ko","KBS 뉴스","맨유, 아스널에 2-3 패배…1936년 이후 90년 만에 ‘꼴찌로 성탄절’","","","https://news.google.com/rss/articles/CBMiW0FVX3lxTE5TREhOWGVDZU5oeGEzUW43YUhvaGItamxhbnM1dVNmc0hfOHhydXZXRFNsNnRQc05jQlNJVURkUEd1YlhCVnVhVDlZanJDTzRhLUVJdGttblF2NXM",0],
+["2026-12-21T17:00","12월 21일","경기","ko","뉴데일리","'슈퍼컴퓨터 예측 EPL 최종 순위 TOP 20' … '17위' 맨유, '1점 차'로 강등 피한다","","","https://news.google.com/rss/articles/CBMie0FVX3lxTE16cHA1bHA5YnFzSVVLNXk1X2hQNVI0bDBvWEJvSU05Y0hkYWpkVFVJb3kyUmJ2TEtIc1Z1UlFBZ0NjUFpoX0phMlpVR215aUJMYlRoYWp2T3NGQUdOWVdQSWVvRXhzUUFBaTJqQkxfQ2RBaXRVb2hwMHFBONIBgAFBVV95cUxNWVJKOHZRc2w5bndreTN0THRfMFV4UWZXbnNSVGtnSWJiSWtQY2NUWFRfNEpxbmd4RXRKZFMtdHNzaDVMUm41ZGZDSkg1a2hGeDNPLUZxMEVHblVKenUyVlFkblFzVnRNVzY4aTlkcTNqUEdURDZmQXQwYllLc3JtZA",0],
+["2026-12-21T12:55","12월 21일","감독·선수","ko","베스트일레븐","“맨유에 또 속아선 안 된다”… 꼴찌인데 경기력 좋았다는 페르난데스 직격한 로이 킨, “지는 방법은 정말 잘 찾아낸다”","","","https://news.google.com/rss/articles/CBMibkFVX3lxTE1naXUtRkViaWEyOEpMeFpqVmN3bkFPTlhzYmUxUkRjX2x0ZC1TN3FsZkRyZ3c0TVhlWUdVbFhkNzVOSUFMeXJ0UjZycUpsUmdxalpXVDJ5SWVpdmRsVUktMGRvcHViRDVpdjN5ckZn",0],
+["2026-12-21T13:45","12월 21일","경기","ko","아시아투데이","감독 바꿔도 6경기 5패…맨유, EPL 최하위 추락","","","https://news.google.com/rss/articles/CBMibkFVX3lxTE8yM1M3X3c5ZVZCdXFHc0RVOG9iNS00aWkxemk4LUhyamxURTB5UUJmUV9ZQjVfQ1Mtc1hJc1N2OGhXSWNsZjB3NlViX2RvMEJvSDcxS2J4SEQ5Wi1ITEh3TVEyZnRDQlJNcDYyaTl3",0],
+["2026-12-22T08:34","12월 22일","감독·선수","en","Sky Sports","Man Utd: Sir Jim Ratcliffe's advisers urge Old Trafford chief to sack Mauricio Pochettino amid relegation fears - Paper Talk","랫클리프 측근들, 포체티노 경질을 건의했다는 보도","","https://news.google.com/rss/articles/CBMikgJBVV95cUxQa3pvMzdhU0hkNDd1THpyMWw5cGhwMkNGdU9HMWNOV2IzUGVwTkV0eG5mSHM2aTFfYldDYm5NWElTTjFEazcwLVFTeEI2UnQyQ2NNNndIWVVZMXg3UVdyMTdNRTcwMGxLLU8xTVA3QkgwUGRoeFRvTlBTZ29ZbTFWTlJPNkp4OUhRaGRHQmF6OFZ0RjIwV0tRbDlfa0QtVG51Ri1IQlVPbTl0Qm5kZUg1WXJ2ekJ1QmdDZl8wVHBPLThPVjNxVDRXVUxTTExOVWtPZ0FSWTdqR1BHbnlRYlQ5YzZmNmhnSXBzeE14MWtZQjIzdHFQYjRnNDdlcHpUUW9DcWZyT2RBUjUtRXh3T1VaMWNR",1],
+["2026-12-22T07:58","12월 22일","구단","en","Goal.com","Man Utd's 'circus tent' canopy plans for £2bn new stadium reportedly face axe over air traffic safety fears","새 경기장 ‘서커스 천막’ 지붕, 항공 안전 우려로 무산 가능성","","https://news.google.com/rss/articles/CBMi2gFBVV95cUxPZF9KY01tZ2JrTVFWdVBpaGhEa1dHN2pMd0FQV3haQzRsa2haTmk0UGNMV3hFTWh0eS1BY0pvcXlSaldnRDUwRm1rclg1c2NjYjJ5TW5rc0NNdjkyNDNpem1NTGRRNTRMbWtuWEkzcGVlZU5rU0dhMjMwOTRTcVE3dXE5czlQVERVYVg4YTR4YjlFeHlWS1JTbzF0OFNGWmw5MVpJRUhOUFJnWW4tc2ozQXdnakw3dlJOd0FXMWpYOVpiblhieXZtVFdubDdCLUZWRk9NRTZpcS1Ndw",1],
+["2026-12-22T06:09","12월 22일","이적","en","TEAMtalk","Fabrizio Romano drops exciting Jean-Philippe Mateta to Man Utd January transfer update","로마노가 전한 마테타의 1월 맨유 이적 소식","","https://news.google.com/rss/articles/CBMixAFBVV95cUxQcXZjVloyVnhJay1waEtQX1JhdFo4d1pvd2RyREJlZlZJQ1doUHhmc0puRnkxX3FnblE4LUN2SmtmZUllcjdockQwalF2M3dwaEJ6WFNxODhKcl9jOGxHcGY0Z0djRUc1MzBZWDd1WHptbHROSjlYYUh6ODVJejRiREw2QlpfM0hheGpyOV8yeHdLaThyNDh4eHF0YWZzRzJYYk1MZm9jWDZOZzhkeFdWdV9BVjg0SU9FYVBQSU5ZOFVNbHhs",1],
+["2026-12-21T23:11","12월 21일","이적","en","BBC","Striker, centre-back and left-back - rock-bottom Man Utd's January transfer plan","공격수, 센터백, 왼쪽 풀백: 최하위 맨유의 1월 영입 계획","맨유는 영입으로 최하위에서 벗어나야 하지만 쉽지 않을 수 있다는 분석입니다.","https://news.google.com/rss/articles/CBMia0FVX3lxTE5xWUNBOGdXaEp4NmxlV2ROQTVEdncwZk5EQ0U4aFljSmJJdm1yd3lEek1EejJJd1M0RElYODEwRm51U3g3UUNDZEVOTTJuV1ZkdmRDRTN0Rk53OG5RX1BsMFl4VlZjdlZxdW5J",0],
+["2026-12-21T06:04","12월 21일","감독·선수","en","BBC Sport","Man Utd hit rock bottom but Pochettino sure 'disaster' only temporary","바닥까지 떨어진 맨유, 포체티노는 “재앙은 일시적”","최하위로 크리스마스를 맞게 됐지만 포체티노와 브루노는 강등되지 않는다고 확신합니다.","https://www.bbc.co.uk/sport/football/articles/cj200r4ev26po",0],
+["2026-12-21T03:53","12월 21일","경기","en","BBC","Man Utd bottom of the table at Christmas - what does history tell us?","크리스마스 최하위, 역사는 무엇을 말해 주나","크리스마스 순위가 시즌 결과에 얼마나 의미가 있는지 과거 기록으로 살펴봅니다.","https://news.google.com/rss/articles/CBMiaEFVX3lxTE1kUE5PbDNidXVfZ19yWkx5eUVnLTgxX25Zb2tmTTVhaG1lazY0Znpodk9BR0NaLThRbzB5XzhXb0hIQkJJLThfQ3ZrRlZ2eEJwcXhpTmQ2dWxrMVdhTVp2YUhfc3lCYkZY",0],
+["2026-12-21T03:28","12월 21일","경기","en","BBC Sport","Guimaraes shines but off day for Mount - Arsenal v Man Utd player ratings","아스널 대 맨유 선수 평점: 기마랑이스는 빛났고 마운트는 부진","양 팀 선수들의 평점과 독자들이 매긴 점수를 함께 볼 수 있습니다.","https://www.bbc.co.uk/sport/football/articles/c65yylxwvyl5o",0],
+["2026-12-20T15:37","12월 20일","이적","en","BBC Sport","Man Utd's January signings need 'mentality for a relegation battle'","맨유의 1월 영입생에게 필요한 것은 ‘강등 싸움을 버틸 정신력’","토니 퓰리스가 포체티노에게 필요한 선수 유형과 경기 방식 조정이 필요한 이유를 설명합니다.","https://www.bbc.co.uk/sport/football/articles/c60md3zxl27do",0],
+["2026-12-18T20:52","12월 18일","감독·선수","en","BBC Sport","Man Utd boss Pochettino happy with Rashford talks","포체티노, 래시퍼드와의 대화에 만족","포체티노는 마커스 래시퍼드와 좋은 대화를 나눴다고 밝혔습니다.","https://www.bbc.co.uk/sport/football/articles/cm4gnnn93nzgo",0],
+["2026-12-18T17:13","12월 18일","구단","en","BBC Sport","'Bring on relegation' - why some Man Utd fans want the drop","“차라리 강등을” 일부 맨유 팬이 강등을 바라는 이유","강등되면 구단주가 바뀔 것이라고 믿는 팬들이 있습니다. 정말 그렇게 될지 따져 봅니다.","https://www.bbc.co.uk/sport/football/articles/cm79p57xg881o",0],
+["2026-12-17T21:03","12월 17일","감독·선수","en","BBC Sport","Fletcher has 'lot of potential' despite lack of Man Utd minutes","출전 기회 적은 타일러 플레처, “잠재력은 크다”","스코틀랜드 대표로 월드컵에 다녀온 뒤 답답한 몇 달을 보낸 플레처가 새 감독의 눈에 들려면 더 노력해야 한다는 내용입니다.","https://www.bbc.co.uk/sport/football/articles/cqevrr0mgnj7o",0],
+["2026-12-16T16:52","12월 16일","감독·선수","en","BBC Sport","How Man Utd youngsters can help first-team situation","맨유 유망주들이 1군을 도울 방법","애덤 로런스 21세 이하 팀 감독은 유망주들이 1군에서 뛸 준비가 됐음을 증명하길 바랍니다.","https://www.bbc.co.uk/sport/football/articles/cmg467vwdkp9o",0],
+["2026-12-15T21:55","12월 15일","감독·선수","en","BBC Sport","'Liability' Fernandes among those who should not be at Man Utd - Rooney","루니 “브루노 등은 맨유에 남아 있으면 안 된다”","웨인 루니가 브루노, 래시퍼드, 루크 쇼, 매과이어를 이제 팀을 떠났어야 할 선수로 꼽았습니다.","https://www.bbc.co.uk/sport/football/articles/cmn90r30nj5wo",0],
+["2026-12-21T04:03","12월 21일","감독·선수","en","Sky Sports","Fernandes says relegation 'won't happen' to Man Utd","브루노 “맨유에 강등은 없다”","리그 최하위로 크리스마스를 맞게 됐지만 주장은 이번 시즌 강등되지 않는다고 단언했습니다.","https://www.skysports.com/football/news/11667/13626270/bruno-fernandes-insists-relegation-wont-happen-to-man-utd-despite-club-being-bottom-of-table-at-christmas",0],
+["2026-12-21T23:00","12월 21일","이적","en","Sky Sports","Man Utd's most significant transfer window ever - but can they spend?","맨유 역사상 가장 중요한 이적시장, 돈은 쓸 수 있을까","강등을 피하려면 1월 시장을 최대한 활용해야 하는 맨유의 상황을 짚습니다.","https://www.skysports.com/football/news/11667/13626463/man-utd-transfers",0],
+["2026-12-21T05:10","12월 21일","감독·선수","en","Sky Sports","Rashford debate: EVERY word of Keane and Richards' heated exchange","래시퍼드 논쟁, 로이 킨과 마이카 리처즈의 설전 전문","아스널전 래시퍼드의 경기력을 두고 두 해설위원이 격하게 맞붙었습니다.","https://www.skysports.com/football/news/11667/13626292/marcus-rashford-debate-every-word-of-roy-keane-and-micah-richards-heated-exchange-about-the-man-utd-player",0],
+['2026-12-22','12월 22일','이적','ko','네이트 스포츠',"'16경기 35실점' 왼쪽 풀백 영입 간절한 맨유…포체티노 美 대표팀 시절 제자 로빈슨 노린다",'','풀럼의 왼쪽 풀백 안토니 로빈슨에게 다시 관심을 보인다는 보도. 포체티노가 미국 대표팀에서 지도했던 선수지만, 풀럼도 순위가 가까운 경쟁팀입니다.','https://m.news.nate.com/view/20261222n05808',1],
+['2026-12-21.9','12월 21일','경기','ko','스타뉴스','\'충격\' 맨유, \'꼴찌 추락\'에 새 감독은 "호들갑 떨지마"→팬들 뒷목... 아스널에 2-3 패배 "90년 만의 크리스마스 꼴찌"','','아스널 원정 2-3 패배로 1936-37시즌 이후 처음 최하위로 크리스마스를 맞게 됐다는 소식과 포체티노 감독의 반응을 전합니다.','https://www.starnewskorea.com/sports/2026/12/21/2026122108465532083'],
+['2026-12-21T14:28','12월 21일','감독·선수','ko','뉴스1','최하위로 크리스마스 맞는 맨유…포체티노·브루노 "강등은 없다"','','감독과 주장 브루노 페르난드스가 나란히 강등 가능성을 부인했습니다.','https://www.news1.kr/sports/overseas-soccer/6393797'],
+['2026-12-21T21:00','12월 21일','경기','en','Sky Sports',"Man Utd's next two games against Nottingham Forest and Sunderland are their biggest in 20 years, says Paul Merson",'머슨 “포레스트, 선덜랜드전은 20년 사이 가장 중요한 두 경기”','폴 머슨은 맨유가 강등되지는 않을 것으로 보면서도, 두 홈경기에서 승점 4점을 따지 못하면 걱정해야 한다고 말했습니다. 선덜랜드전 승리는 예상했지만 포레스트전은 확신하지 못했습니다.',S+'13626460/man-utds-next-two-games-against-nottingham-forest-and-sunderland-are-their-biggest-in-20-years-says-paul-merson'],
+['2026-12-21.6','12월 21일','경기','en','Al Jazeera','Arsenal leave Man United bottom of the table for Christmas','아스널에 진 맨유, 최하위로 크리스마스','크리스마스에 최하위였던 최근 11개 팀 가운데 10개 팀이 강등됐다는 기록을 함께 짚습니다.','https://www.aljazeera.com/sports/2026/12/21/manchester-united-relegation-christmas-arsenal-fernandes-pochettino'],
+['2026-12-21T16:16','12월 21일','경기','en','ESPN',"Man United bottom at Christmas: Here are the 12% escapees who didn't go down",'크리스마스 최하위에서 살아남은 12%의 팀들','크리스마스를 최하위로 보내고도 잔류한 팀들을 돌아보며 맨유의 반등 가능성을 따져 봅니다.','https://africa.espn.com/football/story/_/id/50841051/man-united-premier-league-relegation-survival-mauricio-pochettino'],
+['2026-12-21.4','12월 21일','구단','en','World Soccer Talk','Manchester United news and rumors today, December 21, 2026: Mauricio Pochettino, Nottingham Forest, Paul Merson, and more','12월 21일 맨유 뉴스와 루머 정리','포체티노의 발언과 다가오는 홈 2연전 전망 등 하루 소식을 한 번에 훑는 기사입니다.','https://worldsoccertalk.com/news/manchester-united-news-and-rumors-today-december-21-2026/'],
+['2026-12-21T17:09','12월 21일','감독·선수','en','Yardbarker','Man United defeat at Arsenal leaves Mauricio Pochettino with a fresh fitness worry','아스널전 이후 포체티노의 새 고민, 음뵈모의 몸 상태','아스널전 영상을 계기로 브라이언 음뵈모의 몸 상태에 의문이 제기됐습니다. 부상이 확인된 것은 아닙니다.','https://www.yardbarker.com/soccer/articles/man_united_defeat_at_arsenal_leaves_mauricio_pochettino_with_a_fresh_fitness_worry/s1_15953_44742145'],
+['2026-12-21T04:49','12월 21일','감독·선수','en','Sky Sports',"Arsenal 3-2 Man Utd: Mauricio Pochettino says being in bottom three at Christmas a 'disaster' as Mikel Arteta fumes at penalty",'포체티노 “크리스마스에 강등권은 재앙”, 아르테타는 페널티킥 판정에 분노','포체티노는 강등권에 있는 현실을 재앙이라고 표현했습니다. 아르테타 감독은 매과이어가 얻어 낸 페널티킥 판정에 강한 불만을 드러냈습니다.',S+'13626285/arsenal-3-2-man-utd-mauricio-pochettino-says-being-in-bottom-three-at-christmas-a-disaster-as-mikel-arteta-fumes-at-penalty'],
+['2026-12-21T08:20','12월 21일','경기','ko','톱스타뉴스','맨유, 아스널에 2-3 패배…EPL 크리스마스 최하위 추락','','아스널 원정에서 한 골 차로 져 리그 최하위로 크리스마스를 보내게 됐다는 경기 소식입니다.','https://www.topstarnews.net/news/articleView.html?idxno=16305641'],
+['2026-12-20.7','12월 20일 경기','경기','en','ESPN','Arsenal 3-2 Man Utd: Game Analysis','아스널 3-2 맨유 경기 리포트','촐리스, 잉카피에, 하베르츠가 아스널의 골을 넣었습니다. 브루노 페르난드스가 페널티킥을 포함해 두 골로 따라붙었지만 동점에는 이르지 못했습니다.',E+'401879204'],
+['2026-12-20.6',U,'이적','en','New Straits Times','Transfer window offers slim hope to rock-bottom Man Utd','최하위 맨유, 이적시장이 주는 실낱같은 희망','1월 이적시장이 최하위 탈출의 돌파구가 될 수 있을지 살펴보는 기사입니다.','https://www.nst.com.my/sports/football/2026/12/1603886/transfer-window-offers-slim-hope-rock-bottom-man-utd'],
+['2026-12-19','12월 19일','이적','ko','네이트 스포츠','"19위 강등권이지만 전 세계 구단 90%보다 매력적이다" 포체티노의 당당한 자신감…1월 즉시전력감으로 대폭 보강 선언','','포체티노는 1월에 미래를 위한 선수보다 당장 뛸 수 있는 선수를 데려오겠다는 뜻을 밝혔습니다.','https://m.news.nate.com/view/20261219n11544'],
+['2026-12-12T17:00','12월 12일','이적','ko','포포투','“맨유 지금 진짜 큰일 났어! 즉시전력감 아니면 데려오지 마” 포체티노의 분명한 메시지','','적응할 시간이 필요한 영입은 원하지 않는다는 포체티노의 1월 보강 원칙을 다룹니다.','https://www.fourfourtwo.co.kr/news/articleView.html?idxno=102187'],
+['2026-12-16T23:45','12월 16일','이적','en','Sky Sports','Man Utd transfer news: Lewis Hall and Antonee Robinson among January targets but not Folarin Balogun','1월 영입 후보에 루이스 홀과 로빈슨, 발로건은 제외','왼쪽 풀백이 우선순위입니다. 홀은 뉴캐슬이 팔지 않겠다는 입장이고, 계약이 18개월 남은 로빈슨 쪽이 더 현실적입니다. 왼발 센터백과 공격수도 찾고 있습니다.',S+'13624476/man-utd-transfer-news-lewis-hall-and-antonee-robinson-among-january-targets-but-not-florin-balogun',1],
+['2026-12-13','12월 13일 경기','경기','en','ESPN','C Palace 2-1 Man Utd: Game Analysis','크리스털 팰리스 2-1 맨유 경기 리포트','마테타가 두 골을 넣었고 음뵈모가 경기 막판 한 골을 만회했습니다.',E+'401879207'],
+['2026-12-06','12월 6일','경기','ko','네이트 스포츠','넉 달 만에 이긴 맨유, 하지만 눈앞엔 박싱데이까지 첩첩산중','','코번트리를 3-1로 꺾었지만 순탄치 않았습니다. 팬 시위로 킥오프가 1시간 35분 늦어졌고 요로는 4분 만에 다쳐 교체됐습니다.','https://m.news.nate.com/view/20261206n03705'],
+['2026-12-05','12월 5일 경기','경기','en','ESPN','Man Utd 3-1 Coventry: Game Analysis','맨유 3-1 코번트리 경기 리포트','쿠냐가 두 골, 브루노가 한 골을 넣어 8월 이후 첫 리그 승리를 거뒀습니다. 리그 11경기 무승도 끝났습니다.',E+'401879210'],
+['2026-12-03',U,'이적','en','ESPN',"Pochettino tells Man United to be 'clinical' in January window",'포체티노 “1월 이적시장에서 냉철해야 한다”','부진이 이어지자 포체티노가 1월 1일 열리는 이적시장에서 빈틈없는 움직임을 주문했습니다.','https://www.espn.com/soccer/story/_/id/50668339/mauricio-pochettino-man-united-transfers-january-newcastle'],
+['2026-12-02','12월 2일 경기','경기','en','ESPN','Newcastle 2-1 Man Utd: Game Analysis','뉴캐슬 2-1 맨유 경기 리포트','하비 반스에게 두 골을 내주고 루크 쇼가 한 골을 넣었습니다. 포체티노 부임 후 리그 3연패였습니다.',E+'401879217'],
+['2026-12-22T06:26','12월 22일','구단','en','Yahoo Sports','Former Borussia Dortmund boss among contenders to replace Wilcox at Manchester United','윌콕스 후임 후보에 전 도르트문트 단장','제바스티안 켈과 새 풋볼 디렉터 자리를 두고 대화했다는 보도. 후보 가운데 한 명이며 선임된 것은 아닙니다.','https://sports.yahoo.com/soccer/articles/former-borussia-dortmund-boss-among-212600986.html'],
+['2026-12-01T21:10','12월 1일','구단','en','Sky Sports','Jason Wilcox sacked as Manchester United director of football with the club in the Premier League relegation zone','제이슨 윌콕스, 강등권에 놓인 맨유 풋볼 디렉터에서 물러나','스카이스포츠는 랫클리프가 관여한 경질이라고 보도했고, 구단은 상호 합의에 따른 결별이라고 발표했습니다. 업무는 당분간 구단 내부에서 맡습니다.',S+'13618716/jason-wilcox-leaves-manchester-united-director-of-football-role-with-the-club-in-the-premier-league-relegation-zone'],
+['2026-11-25T17:00','11월 25일','이적','ko','포포투','‘예산 단 880억’ 포체티노 감독, 1월 이적시장에서 발언권 갖는다...“영입과 방출 결정”','','1월 예산이 5,000만 파운드(약 880억 원)에 못 미칠 것이라는 보도. 구단이 밝힌 금액은 아닙니다.','https://www.fourfourtwo.co.kr/news/articleView.html?idxno=101313',1],
+['2026-11-24','11월 24일','이적','ko','마이데일리','포체티노, 1월 이적시장에서 발언권 갖는다!…`Here we go` 기자 확인! "영입과 방출에 대해 논의할 것"','','파브리시오 로마노는 포체티노가 1월 영입과 방출 논의에 참여한다고 전했습니다.','https://www.mydaily.co.kr/page/view/2026112413582049621'],
+['2026-11-19','11월 19일','이적','ko','네이트 스포츠',"'PL 18위' 맨유, 손흥민 은사 부임하자 이 갈았다…\"1월 이적시장서 전폭 지원 예정→수비-공격 모두 보강 고려\"",'','새 감독 부임과 함께 구단이 1월에 수비와 공격을 모두 보강하는 방안을 고려한다는 보도입니다.','https://sports.news.nate.com/view/20261119n02626',1]
+].map(([d,l,c,g,p,t,k,s,u,r])=>({d,l,c,g,p,t,k,s,u,r}));
+
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const CATS=['전체','경기','이적','감독·선수','구단','저장한 기사'],LANGS=[['','모든 언어'],['ko','한국어'],['en','영어']];
+const norm=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.host.replace(/^(www|m)\./,'')+x.pathname.replace(/\/$/,'')+(x.searchParams.get('idxno')||''):''}catch{return''}};
+let extra=get('mu.extra',[]),saved=get('mu.saved',[]),v=get('mu.view',{c:'전체',g:'',q:''}),msg='';
+$('q').value=v.q;
+$('games').innerHTML=GAMES.map(([d,o,s,r,i])=>`<li><a href="${E+i}"><span>${d}</span><b>${o}</b><span>${s}</span><span>${r}</span></a></li>`).join('');
+
+const all=()=>[...extra,...BASE].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
+function draw(){
+  put('mu.view',v);
+  $('cats').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===v.c}">${c}${c==='저장한 기사'&&saved.length?' '+saved.length:''}</button>`).join('');
+  $('langs').innerHTML=LANGS.map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===v.g}">${n}</button>`).join('');
+  const q=v.q.trim().toLowerCase();
+  const rows=all().filter(a=>(v.c==='전체'||(v.c==='저장한 기사'?saved.includes(norm(a.u)):a.c===v.c))&&(!v.g||a.g===v.g)&&(!q||[a.t,a.k,a.s,a.p].join(' ').toLowerCase().includes(q)));
+  $('list').innerHTML=rows.map(a=>{const on=saved.includes(norm(a.u));return `<article><p class="m">${a.n?'<b>새 기사</b> · ':''}${a.r?'<b>미확인 보도</b> · ':''}${esc(a.p)} · ${esc(a.l)} · ${esc(a.c)}</p><h2><a href="${esc(a.u)}">${esc(a.k||a.t)}</a></h2>${a.k&&a.k!==a.t?`<p class="o" lang="en">${esc(a.t)}</p>`:''}${a.s?`<p class="s">${esc(a.s)}</p>`:''}<button class="k" data-u="${esc(norm(a.u))}" aria-pressed="${on}">${on?'저장됨':'저장'}</button></article>`}).join('')||`<p class="none">${v.c==='저장한 기사'&&!saved.length?'아직 저장한 기사가 없습니다. 기사 아래의 저장 버튼을 누르면 여기에 모입니다.':'조건에 맞는 기사가 없습니다. 검색어나 주제를 바꿔 보세요.'}</p>`;
+  $('st').textContent=msg||`기사 ${rows.length}건`;
+}
+$('q').oninput=e=>{v.q=e.target.value;msg='';draw()};
+const refocus=s=>document.querySelector(s)?.focus();
+$('cats').onclick=e=>{const b=e.target.closest('button');if(b){v.c=b.dataset.c;msg='';draw();refocus(`[data-c="${v.c}"]`)}};
+$('langs').onclick=e=>{const b=e.target.closest('button');if(b){v.g=b.dataset.g;msg='';draw();refocus(`[data-g="${v.g}"]`)}};
+$('list').onclick=e=>{const b=e.target.closest('.k');if(!b)return;const u=b.dataset.u;saved=saved.includes(u)?saved.filter(x=>x!==u):[...saved,u];put('mu.saved',saved);draw();refocus(`[data-u="${CSS.escape(u)}"]`)};
+draw();
+
+const say=t=>{msg=t;$('st').textContent=t};
+const day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+async function fetchNew(sample){
+  const b=$('more');b.disabled=true;b.textContent='찾는 중';say('Claude가 새 기사를 찾고 있습니다. 1분 정도 걸릴 수 있습니다.');
+  try{
+    const today=day();
+    const r=await sample(`오늘은 ${today}입니다. 웹을 검색해 맨체스터 유나이티드 남자 1군 관련 최신 기사(최근 3일 우선)를 한국어 매체와 영어 매체에서 모두 찾아 최대 12건 고르세요. 한국어와 영어로 각각 검색하세요. 목록 페이지나 위키, 영상은 빼고 개별 기사만 넣으세요. 검색 결과에 실제로 나온 주소와 제목만 쓰고, 날짜를 모르면 date를 빈 문자열로 두세요. 요약은 검색으로 확인한 사실만 직접 쓴 한국어 한두 문장이어야 합니다.
+JSON 배열만 답하세요. 각 항목: {"title":"원제목","ko":"영어 기사면 한국어 제목, 한국어 기사면 빈 문자열","url":"https://...","source":"매체명","date":"YYYY-MM-DD 또는 빈 문자열","cat":"경기|이적|감독·선수|구단","lang":"ko|en","summary":"요약","rumor":구단이 발표하지 않은 이적설이나 소문이면 true}`,{webSearch:true});
+    const src=new Map((r.sources||[]).map(s=>[norm(s.url),s]));src.delete('');
+    let items=[];try{items=JSON.parse(r.text.slice(r.text.indexOf('['),r.text.lastIndexOf(']')+1))}catch{}
+    if(!Array.isArray(items))items=[];
+    const have=new Set(all().map(a=>norm(a.u))),add=[];
+    for(const x of items){
+      const n=norm(x?.url);if(!n||!src.has(n)||have.has(n)||!x.title)continue;have.add(n);
+      const ok=/^\d{4}-\d\d-\d\d$/.test(x.date)&&x.date<=today;
+      add.push({d:(ok?x.date:today)+'T23:59',l:ok?`${+x.date.slice(5,7)}월 ${+x.date.slice(8)}일`:U,c:CATS.slice(1,5).includes(x.cat)?x.cat:'구단',g:x.lang==='ko'?'ko':'en',p:String(x.source||new URL(x.url).host),t:String(x.title),k:x.lang==='ko'?'':String(x.ko||''),s:String(x.summary||''),u:x.url,r:x.rumor===true?1:0,n:1});
+    }
+    if(add.length){
+      extra=[...add,...extra.map(a=>({...a,n:0}))].slice(0,80);put('mu.extra',extra);
+      v={c:'전체',g:'',q:''};$('q').value='';msg=`새 기사 ${add.length}건을 추가했습니다.`;draw();
+    }else say('새로 추가할 기사를 찾지 못했습니다. 잠시 뒤 다시 시도해 보세요.');
+  }catch(e){
+    say(e?.code==='rate_limited'?'사용 한도에 닿았습니다. 잠시 뒤 다시 시도해 주세요.':e?.code==='not_granted'?'권한을 허용해야 새 기사를 불러올 수 있습니다.':'새 기사를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+  }
+  b.disabled=false;b.textContent='새 기사 불러오기';
+}
+(async()=>{try{
+  const sample=await window.claude?.use('sample');if(!sample||!(await sample.limits()).webSearch)return;
+  $('more').hidden=false;$('more').onclick=()=>fetchNew(sample);
+}catch{}})();
+}</script></body></html>
