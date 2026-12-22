@@ -1,0 +1,30 @@
+# 앱에서 화면을 당기면 실행되어 Claude에게 새 기사를 찾아 달라고 부탁한다.
+# 열쇠는 저장소 Secrets의 CLAUDE_FIRE_TOKEN에만 있고, 공개되는 실행 기록에는 남기지 않는다.
+name: Claude에게 새 기사 부탁하기
+on: workflow_dispatch
+permissions: {}
+concurrency:
+  group: refresh
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Claude 부르기
+        env:
+          FIRE_TOKEN: ${{ secrets.CLAUDE_FIRE_TOKEN }}
+          FIRE_URL: https://api.anthropic.com/v1/claude_code/routines/trig_01UFNLGNKqTXJE6ebYm5QaKJ/fire
+        run: |
+          if [ -z "$FIRE_TOKEN" ]; then
+            echo "::error::저장소 Secrets에 CLAUDE_FIRE_TOKEN이 없습니다."
+            exit 1
+          fi
+          code=$(curl -sS -m 60 -o out.json -w '%{http_code}' -X POST "$FIRE_URL" \
+            -H "Authorization: Bearer $FIRE_TOKEN" \
+            -H "anthropic-version: 2023-06-01" \
+            -H "anthropic-beta: experimental-cc-routine-2026-04-01") || code=000
+          if [ "$code" != 200 ]; then
+            echo "::error::Claude를 부르지 못했습니다. 응답 코드 $code, 종류 $(jq -r '.error.type // "모름"' out.json 2>/dev/null)"
+            exit 1
+          fi
+          echo "Claude에게 부탁했습니다."
