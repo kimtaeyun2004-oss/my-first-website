@@ -1,85 +1,142 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>맨유 기사 모음</title>
-<meta name="claude:search" content="맨체스터 유나이티드 관련 국내외 기사를 한곳에 모아 한국어 요약과 원문 링크로 보여주는 뉴스 페이지. 주제와 언어로 거르고, 검색하고, 기사를 저장하고, 버튼으로 새 기사를 불러온다. 빨간 바탕에 축구 머플러 모양 제목과 최근 경기 결과가 있다. Manchester United news aggregator, football news feed.">
+<meta name="claude:search" content="맨체스터 유나이티드 관련 국내외 기사를 한곳에 모아 한국어 요약과 원문 링크로 보여주는 뉴스 사이트. 방송사 스포츠 뉴스처럼 경기 결과 띠, 대표 기사, 최신 뉴스, 분야별 지면으로 나뉜다. 검색하고, 분야와 언어로 거르고, 기사를 저장한다. Manchester United news site, football news aggregator.">
+<meta name="description" content="맨체스터 유나이티드 국내외 기사를 한국어 요약과 함께 모아 보는 비공식 뉴스 페이지">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c4091a'/%3E%3Cpath d='M7 24V8h4l5 8 5-8h4v16h-4v-9l-5 8-5-8v9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#171213);--ink:light-dark(#1a1214,#f5eeee);--dim:light-dark(#655a5c,#b9abad);--line:light-dark(#ddd3d4,#3b3032);--red:light-dark(#c8101c,#ff7a7d);--field:light-dark(#c8101c,#94101a);--chip:light-dark(#f5eeee,#2a2022)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141112);--ink:light-dark(#141112,#f4f0f0);--dim:light-dark(#645d5e,#aea5a6);--line:light-dark(#dedada,#383132);--tint:light-dark(#f5f3f3,#1e191a);--red:light-dark(#c4091a,#ff6b72);--field:light-dark(#c4091a,#a30a18);--num:"Barlow Condensed","Noto Sans KR",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-h1,.big,h2{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
-a{color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:1240px;margin:auto;padding-inline:20px}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h2,h3{letter-spacing:-.025em;line-height:1.35;font-weight:700;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+h2 a:hover,h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.hero{background:var(--field);color:#fff;padding-block:28px 32px}
-.hero :focus-visible{outline-color:#fff}
-/* 머플러 */
-.scarf{display:flex;height:clamp(84px,13vw,132px);filter:drop-shadow(0 8px 0 #0003);transform:rotate(-1.2deg);margin-inline:max(10px,3vw)}
-.fr{width:clamp(12px,3vw,34px);background:repeating-linear-gradient(#fff 0 5px,#0000 5px 9px)}
-.bars{width:clamp(34px,13vw,190px);background:repeating-linear-gradient(90deg,#16100f 0 11px,#fff 11px 20px)}
-.scarf h1{flex:1;display:grid;place-items:center;color:#16100f;font-size:clamp(30px,7.2vw,76px);white-space:nowrap;background:repeating-linear-gradient(90deg,#0000 0 3px,#0000000d 3px 4px),repeating-linear-gradient(#0000 0 4px,#0000000a 4px 5px),#fff}
-.now{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(24px,5vw,72px);margin-top:34px;align-items:end}
-.now p{margin:0}
-.big{font-size:clamp(36px,6.4vw,68px);margin:4px 0 8px;font-variant-numeric:tabular-nums}
-.games{list-style:none;margin:0;padding:0}
-.games li{border-top:1px solid #ffffff66}
-.games a{display:grid;grid-template-columns:4.6em 1fr auto 2.2em;gap:10px;align-items:center;min-height:44px;text-decoration:none}
-.games a:hover b{text-decoration:underline}
-.games span:last-child{text-align:right;font-weight:700}
-.bar{padding-block:24px 8px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input,button{font:inherit;color:inherit;min-height:44px;border-radius:6px}
-input{flex:1 1 220px;font-size:16px;padding:0 14px;background:var(--bg);border:1px solid var(--dim)}
-button{cursor:pointer;border:0;padding:0 15px;background:var(--chip)}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#more{background:var(--field);color:#fff;font-weight:700}
-#more:disabled{opacity:.6;cursor:progress}
-.tabs{margin-top:10px}
-#st{color:var(--dim);font-size:14px;margin:12px 0 0}
-#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);padding-bottom:48px}
-article{border-top:1px solid var(--line);padding:20px 0;display:flex;flex-direction:column}
-article:first-child{grid-column:1/-1;border-top:4px solid var(--red);padding-block:22px 28px}
-article:first-child h2{font-size:clamp(26px,4.2vw,44px)}
-article:first-child .s{font-size:17px;max-width:62ch}
-h2{font-family:inherit;font-weight:700;font-size:20px;line-height:1.35}
-article:first-child h2{line-height:1.2}
-h2 a{text-decoration:none}h2 a:hover{text-decoration:underline;text-underline-offset:4px}
-.m{font-size:14px;color:var(--dim);margin:0 0 6px}.m b{color:var(--red)}
-.o{font-size:14px;color:var(--dim);margin:6px 0 0}
-.s{margin:8px 0 10px;max-width:60ch}
-.k{margin-top:10px;align-self:flex-start;font-size:14px}
-.none{grid-column:1/-1;padding:40px 0;color:var(--dim)}
-footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:14px;color:var(--dim)}
-footer p{margin:0 0 6px;max-width:75ch}
-@media(max-width:760px){.now,#list{grid-template-columns:minmax(0,1fr)}}
+
+.top{background:#141112;color:#d8d0d1;font-size:13px}
+.top .in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:36px}
+#more{color:#fff;font-weight:700;min-height:36px}#more:disabled{opacity:.6;cursor:progress}
+.mast{background:var(--field);color:#fff;position:sticky;top:0;z-index:5}
+.mast :focus-visible{outline-color:#fff}
+.mast .in{display:grid;grid-template-columns:auto minmax(0,1fr) 220px;align-items:center;gap:32px;height:64px}
+h1{font-size:25px;font-weight:800;letter-spacing:-.045em;white-space:nowrap}
+nav{display:flex;height:100%;overflow-x:auto;scrollbar-width:none}
+nav a{display:flex;align-items:center;padding:0 14px;font-weight:700;white-space:nowrap;flex:none;box-shadow:inset 0 0 #fff}
+nav a:hover{background:#0002}
+nav a[aria-current]{box-shadow:inset 0 -4px #fff}
+#q{width:100%;height:40px;border:0;border-radius:2px;padding:0 12px;background:#0000003d;color:#fff;font-size:16px}
+#q::placeholder{color:#ffffffd0}#q:focus{background:#fff;color:#141112;outline-color:#141112}#q:focus::placeholder{color:#645d5e}
+
+.strip{border-bottom:1px solid var(--line)}
+.strip .in{display:flex;overflow-x:auto;scrollbar-width:thin}
+.cell{flex:1 0 172px;padding:12px 18px 13px;border-right:1px solid var(--line);font-size:14px;line-height:1.45}
+.cell:first-child{padding-left:0;flex-basis:190px}.cell:last-child{border:0}
+.cell small{display:block;font-size:13px;color:var(--dim);margin-bottom:3px}
+.cell div{display:flex;justify-content:space-between;gap:10px}
+.cell b{font-family:var(--num);font-size:18px;line-height:1.15}
+.cell .us{font-weight:700}
+a.cell:hover{background:var(--tint)}
+.rank{font-family:var(--num);font-weight:700;font-size:34px;line-height:1;letter-spacing:0}
+.next{background:var(--tint);flex:1.3 0 222px}.next small{color:var(--red);font-weight:700}
+
+.front{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:40px;padding-block:28px 44px}
+.pic{position:relative;display:block;aspect-ratio:16/8.4;overflow:hidden;background:#30060b}
+.pic>svg{position:absolute;inset:0;width:100%;height:100%}
+.board{position:absolute;left:0;right:0;bottom:0;padding:0 24px 22px;color:#fff}
+.board p{display:inline-block;background:var(--field);font-size:14px;font-weight:700;padding:3px 12px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);background:#fff;color:#141112;align-items:stretch;font-weight:800;font-size:clamp(17px,2.4vw,28px);letter-spacing:-.03em;line-height:1.2}
+.sc span{padding:12px 18px;align-self:center}.sc span:first-child{text-align:right}
+.sc b{background:#141112;color:#fff;font:700 clamp(32px,4.6vw,54px)/1 var(--num);padding:9px 20px;display:flex;gap:.7em;align-items:center;letter-spacing:0}
+.lead h2{font-size:clamp(27px,3.7vw,43px);font-weight:800;line-height:1.24;letter-spacing:-.04em;margin:20px 0 10px}
+.lead .s{font-size:18px;max-width:62ch}
+.m{display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;font-size:13px;color:var(--dim)}
+.m b{color:var(--ink);font-weight:700}
+.m i{font-style:normal;font-weight:700;color:var(--red)}
+.m button{width:44px;height:32px;margin:-4px -14px -4px auto;display:grid;place-items:center;color:var(--dim)}
+.m button svg{width:16px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.m button:hover{color:var(--red)}.m button[aria-pressed=true]{color:var(--red)}.m button[aria-pressed=true] svg{fill:currentColor}
+.lead .m{margin-top:12px}
+
+.hd{display:flex;justify-content:space-between;align-items:center;border-top:3px solid var(--ink);padding:11px 0 9px}
+.hd h2{font-size:21px;font-weight:800}
+.hd a{font-size:14px;font-weight:700;color:var(--red);padding:8px 0}
+.hd a:hover{text-decoration:underline}
+.tl li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.tl time{font:700 17px/1.45 var(--num);color:var(--red)}
+.tl h3{font-size:16px;margin-bottom:5px}
+.o{font-size:14px;color:var(--dim);line-height:1.5}
+
+.tint{background:var(--tint);padding-block:34px 40px}
+.wide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px}
+.it{border-top:1px solid var(--line);padding:15px 0;display:flex;flex-direction:column;gap:7px}
+.it h3{font-size:17px}
+.it .s{font-size:15px;line-height:1.65}
+.big h3{font-size:25px;font-weight:800;line-height:1.32}
+.big .s{font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding-block:40px 52px}
+.cols .big h3{font-size:21px}
+
+.lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;padding:34px 0 14px;border-bottom:3px solid var(--ink)}
+.lh h2{font-size:32px;font-weight:800;line-height:1.2}
+.lh span{color:var(--dim);font-size:15px;font-weight:400;letter-spacing:0;margin-left:8px}
+.lang{display:flex;border:1px solid var(--dim)}
+.lang button{min-height:42px;padding:0 15px;font-size:14px;font-weight:700}
+.lang button+button{border-left:1px solid var(--dim)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rows{padding-bottom:52px}
+.rows article{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rows .d{font-weight:700;font-size:15px}.rows .d span{display:block;color:var(--dim);font-weight:400;font-size:14px}
+.rows h3{font-size:21px}.rows .m{margin-top:6px}.rows .s{margin:6px 0 8px;max-width:70ch}.rows .o{margin:3px 0 6px}
+.none{padding:48px 0;color:var(--dim)}
+#st{background:var(--tint);border-left:0;font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+#st:empty{display:none}
+footer{background:#141112;color:#bdb3b4;font-size:14px;padding-block:32px 44px}
+footer strong{display:block;color:#fff;font-size:19px;font-weight:800;letter-spacing:-.04em;margin-bottom:12px}
+footer .in>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 36px}
+@media(max-width:960px){
+.mast .in{grid-template-columns:auto minmax(0,1fr);gap:0 20px;height:auto;padding-top:10px}
+.mast nav{order:3;grid-column:1/-1;height:46px;margin-inline:-20px;padding-inline:8px}nav a{padding:0 12px}
+.front{grid-template-columns:minmax(0,1fr);gap:32px}
+.wide,.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.wide>div:first-child{grid-column:1/-1}
+.cols>section:first-child{grid-column:1/-1}}
+@media(max-width:600px){
+.in{padding-inline:16px}.mast nav{margin-inline:-16px;padding-inline:4px}h1{font-size:22px}
+.wide,.cols,footer .in>div{grid-template-columns:minmax(0,1fr)}
+.front{padding-top:0}.pic{margin-inline:-16px;aspect-ratio:16/10.5}.board{padding:0 16px 16px}
+.sc span{padding:10px 12px}.sc b{padding:8px 14px}
+.lead .s{font-size:16px}
+.rows article{grid-template-columns:minmax(0,1fr);gap:4px;padding:17px 0}.rows .d span{display:inline;margin-left:8px}.rows .d{font-size:14px}.rows h3{font-size:18px}}
 </style></head><body>
-<header class="hero">
-<div class="scarf"><i class="fr"></i><i class="bars"></i><h1>맨유 기사 모음</h1><i class="bars"></i><i class="fr"></i></div>
-<div class="in now">
-<div><p>프리미어리그 16경기까지, 2승 5무 9패</p><p class="big">20위, 승점 11</p>
-<p>잔류권과 2점 차. 다음 경기는 영국 시간 12월 27일(일) 16:30 노팅엄 포레스트와의 홈경기입니다. 한국 시간으로는 28일(월) 01:30입니다.</p></div>
-<ul class="games" id="games" aria-label="12월 경기 결과"></ul>
-</div></header>
-<main class="in">
-<div class="bar">
-<div class="row"><input id="q" type="search" placeholder="선수, 팀, 매체 검색" aria-label="기사 검색"><button id="more" hidden>새 기사 불러오기</button></div>
-<div class="row tabs" id="cats" role="group" aria-label="주제"></div>
-<div class="row tabs" id="langs" role="group" aria-label="언어"></div>
-<p id="st" role="status"></p>
-</div>
-<div id="list"></div>
-</main>
-<footer><div class="in">
-<p>순위와 경기 정보는 2026년 12월 22일 기준이며 자동으로 바뀌지 않습니다. 경기 날짜는 현지 기준, 기사 날짜는 대부분 한국 시간 기준입니다.</p>
-<p>요약은 Claude가 웹 검색 결과를 바탕으로 쓴 것이라 원문과 다를 수 있습니다. 영어 기사의 한국어 제목도 Claude가 옮겼습니다. 요약이 없는 기사는 제목만 확인한 것입니다. ‘미확인 보도’는 구단이 발표하지 않은 이적설이나 소문입니다.</p>
-<p>기사의 저작권은 각 매체에 있습니다. 맨체스터 유나이티드의 공식 페이지가 아닙니다.</p>
-</div></footer>
+<div class="top"><div class="in"><span id="today">국내외 맨유 뉴스</span><button id="more" hidden>새 기사 불러오기</button></div></div>
+<header class="mast"><div class="in"><h1><a href="#home">맨유 기사 모음</a></h1><nav id="nav" aria-label="분야"></nav><input id="q" type="search" placeholder="기사 검색" aria-label="기사 검색"></div></header>
+<section class="strip" aria-label="순위와 경기"><div class="in" id="strip"></div></section>
+<div id="st" role="status"></div>
+<main id="main"></main>
+<footer><div class="in"><strong>맨유 기사 모음</strong><div>
+<p id="asof"></p>
+<p>요약과 영어 기사의 한국어 제목은 Claude가 웹에서 확인한 내용으로 썼으며 원문과 다를 수 있습니다. 요약이 없는 기사는 제목만 확인한 것입니다. ‘미확인 보도’는 구단이 발표하지 않은 이적설이나 소문입니다.</p>
+<p>기사의 저작권은 각 매체에 있습니다. 맨체스터 유나이티드나 방송사와 관련이 없는 비공식 페이지입니다. 대표 그림은 실제 경기 사진이 아닌 일러스트입니다.</p>
+</div></div></footer>
 <script>{
+// ===== 매일 갱신하는 데이터 =====
 const E='https://www.espn.com/soccer/report/_/gameId/',S='https://www.skysports.com/football/news/';
+// 순위와 경기 정보를 확인한 날짜(한국 시간), 순위, 승점, 승, 무, 패, 한 줄 설명
+const TEAM={asof:'2026년 12월 22일',rank:20,pts:11,w:2,d:5,l:9,note:'잔류권과 2점 차'};
+// 다음 경기: 상대, 홈/원정, 한국 시간 킥오프(지나면 자동으로 숨겨짐)
+const NEXT={opp:'노팅엄 포레스트',at:'홈',kst:'2026-12-28T01:30'};
+// 최근 4경기, 최신순: [현지 날짜, '상대 홈|원정', '맨유 득점-상대 득점', 승|무|패, ESPN 경기 번호]
 const GAMES=[['12월 20일','아스널 원정','2-3','패','401879204'],['12월 13일','크리스털 팰리스 원정','1-2','패','401879207'],['12월 5일','코번트리 홈','3-1','승','401879210'],['12월 2일','뉴캐슬 원정','1-2','패','401879217']];
+// 대표 기사로 올릴 주소(비우거나 없으면 요약이 있는 최신 경기 기사)
+const LEAD='https://www.bbc.co.uk/sport/football/articles/cj200r4ev26po';
 // [정렬용 날짜, 표시 날짜, 주제, 언어, 매체, 원제목, 한국어 제목, 요약, 주소, 이적설]
 const U='날짜 미확인';
 const BASE=[
@@ -135,33 +192,88 @@ const BASE=[
 ['2026-11-24','11월 24일','이적','ko','마이데일리','포체티노, 1월 이적시장에서 발언권 갖는다!…`Here we go` 기자 확인! "영입과 방출에 대해 논의할 것"','','파브리시오 로마노는 포체티노가 1월 영입과 방출 논의에 참여한다고 전했습니다.','https://www.mydaily.co.kr/page/view/2026112413582049621'],
 ['2026-11-19','11월 19일','이적','ko','네이트 스포츠',"'PL 18위' 맨유, 손흥민 은사 부임하자 이 갈았다…\"1월 이적시장서 전폭 지원 예정→수비-공격 모두 보강 고려\"",'','새 감독 부임과 함께 구단이 1월에 수비와 공격을 모두 보강하는 방안을 고려한다는 보도입니다.','https://sports.news.nate.com/view/20261119n02626',1]
 ].map(([d,l,c,g,p,t,k,s,u,r])=>({d,l,c,g,p,t,k,s,u,r}));
+// ===== 데이터 끝 =====
 
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const CATS=['전체','경기','이적','감독·선수','구단','저장한 기사'],LANGS=[['','모든 언어'],['ko','한국어'],['en','영어']];
+const VIEWS=[['home','홈'],['all','전체 기사'],['match','경기'],['transfer','이적'],['people','감독·선수'],['club','구단'],['saved','저장한 기사']],CATS=['경기','이적','감독·선수','구단'],LANGS=[['','전체'],['ko','한국어'],['en','영어']];
 const norm=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.host.replace(/^(www|m)\./,'')+x.pathname.replace(/\/$/,'')+(x.searchParams.get('idxno')||''):''}catch{return''}};
-let extra=get('mu.extra',[]),saved=get('mu.saved',[]),v=get('mu.view',{c:'전체',g:'',q:''}),msg='';
-$('q').value=v.q;
-$('games').innerHTML=GAMES.map(([d,o,s,r,i])=>`<li><a href="${E+i}"><span>${d}</span><b>${o}</b><span>${s}</span><span>${r}</span></a></li>`).join('');
-
+let extra=get('mu.extra',[]),saved=get('mu.saved',[]),lang='',q='';
+const view=()=>VIEWS.find(x=>'#'+x[0]===location.hash)||VIEWS[0];
 const all=()=>[...extra,...BASE].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
-function draw(){
-  put('mu.view',v);
-  $('cats').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===v.c}">${c}${c==='저장한 기사'&&saved.length?' '+saved.length:''}</button>`).join('');
-  $('langs').innerHTML=LANGS.map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===v.g}">${n}</button>`).join('');
-  const q=v.q.trim().toLowerCase();
-  const rows=all().filter(a=>(v.c==='전체'||(v.c==='저장한 기사'?saved.includes(norm(a.u)):a.c===v.c))&&(!v.g||a.g===v.g)&&(!q||[a.t,a.k,a.s,a.p].join(' ').toLowerCase().includes(q)));
-  $('list').innerHTML=rows.map(a=>{const on=saved.includes(norm(a.u));return `<article><p class="m">${a.n?'<b>새 기사</b> · ':''}${a.r?'<b>미확인 보도</b> · ':''}${esc(a.p)} · ${esc(a.l)} · ${esc(a.c)}</p><h2><a href="${esc(a.u)}">${esc(a.k||a.t)}</a></h2>${a.k&&a.k!==a.t?`<p class="o" lang="en">${esc(a.t)}</p>`:''}${a.s?`<p class="s">${esc(a.s)}</p>`:''}<button class="k" data-u="${esc(norm(a.u))}" aria-pressed="${on}">${on?'저장됨':'저장'}</button></article>`}).join('')||`<p class="none">${v.c==='저장한 기사'&&!saved.length?'아직 저장한 기사가 없습니다. 기사 아래의 저장 버튼을 누르면 여기에 모입니다.':'조건에 맞는 기사가 없습니다. 검색어나 주제를 바꿔 보세요.'}</p>`;
-  $('st').textContent=msg||`기사 ${rows.length}건`;
+const W='일월화수목금토';
+
+{const n=new Date();$('today').textContent=`${n.getFullYear()}년 ${n.getMonth()+1}월 ${n.getDate()}일 ${W[n.getDay()]}요일`}
+$('asof').textContent=`순위와 경기 정보는 ${TEAM.asof}에 확인했습니다. 경기 날짜는 현지 기준, 기사 날짜는 대부분 한국 시간 기준입니다.`;
+const game=([d,o,s,r,i])=>{const away=o.endsWith('원정'),n=o.replace(/ (홈|원정)$/,''),[f,a]=s.split('-');return{d,r,u:E+i,t:away?[[n,a],['맨유',f]]:[['맨유',f],[n,a]]}};
+const gs=GAMES.map(game),team=t=>`<div class="${t[0]==='맨유'?'us':''}"><span>${t[0]}</span><b>${t[1]}</b></div>`;
+{const k=new Date(NEXT.kst+':00+09:00'),l=NEXT.kst.match(/(\d+)-(\d+)-(\d+)T(.*)/),wd=W[new Date(+l[1],l[2]-1,+l[3]).getDay()],t=NEXT.at==='홈'?['맨유',NEXT.opp]:[NEXT.opp,'맨유'];
+$('strip').innerHTML=`<div class="cell"><small>프리미어리그</small><span class="rank">${TEAM.rank}위</span> 승점 ${TEAM.pts}<br>${TEAM.w}승 ${TEAM.d}무 ${TEAM.l}패, ${TEAM.note}</div>`
++(k>new Date()?`<div class="cell next"><small>다음 경기 · ${+l[2]}월 ${+l[3]}일(${wd}) ${l[4]}</small>${t.map(x=>`<div class="${x==='맨유'?'us':''}">${x}</div>`).join('')}</div>`:'')
++gs.map(g=>`<a class="cell" href="${g.u}"><small>${g.d} · ${g.r}</small>${g.t.map(team).join('')}</a>`).join('')}
+
+const ttl=a=>`<a href="${esc(a.u)}">${esc(a.k||a.t)}</a>`;
+const mark=a=>{const on=saved.includes(norm(a.u));return `<button data-u="${esc(norm(a.u))}" aria-pressed="${on}" aria-label="기사 저장" title="${on?'저장 취소':'저장'}"><svg viewBox="0 0 16 18"><path d="M2 1.5h12v15l-6-4.5-6 4.5z"/></svg></button>`};
+const meta=(a,o={})=>`<div class="m">${a.r?'<i>미확인 보도</i>':''}<b>${esc(a.p)}</b>${o.d===0?'':`<span>${esc(a.l)}</span>`}${o.c?`<span>${esc(a.c)}</span>`:''}${mark(a)}</div>`;
+const item=(a,big)=>`<article class="it${big?' big':''}"><h3>${ttl(a)}</h3>${big&&a.s?`<p class="s">${esc(a.s)}</p>`:''}${meta(a)}</article>`;
+const head=(t,h)=>`<div class="hd"><h2>${t}</h2><a href="#${h}">더 보기</a></div>`;
+const SCENE=`<svg viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="sk" x2="0" y2="1"><stop stop-color="#1c0307"/><stop offset="1" stop-color="#8c0f1c"/></linearGradient>
+<linearGradient id="gr" x2="0" y2="1"><stop stop-color="#2f7d45"/><stop offset="1" stop-color="#123f22"/></linearGradient>
+<linearGradient id="bm" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="sh" x2="0" y2="1"><stop stop-color="#000" stop-opacity=".62"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<pattern id="cr" width="46" height="26" patternUnits="userSpaceOnUse"><rect width="46" height="26" fill="#5d0b15"/><g fill="#c21a29"><circle cx="5" cy="7" r="4"/><circle cx="28" cy="6" r="4"/><circle cx="17" cy="19" r="4"/><circle cx="41" cy="20" r="4"/></g><g fill="#2a0509"><circle cx="16" cy="6" r="4"/><circle cx="6" cy="20" r="4"/></g><g fill="#e9d9d6"><circle cx="39" cy="7" r="3.4"/><circle cx="29" cy="19" r="3.4"/></g></pattern>
+<pattern id="nt" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M0 0H11M0 0V11" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" fill="none"/></pattern></defs>
+<rect width="1200" height="630" fill="url(#sk)"/>
+<path d="M0 96 1200 96V330H0z" fill="url(#cr)"/><path d="M0 96H1200V250H0z" fill="url(#sh)"/>
+<g stroke="#2a0509" stroke-width="7"><path d="M150 96 70 330M400 96 360 330M800 96 840 330M1050 96 1130 330"/></g>
+<rect y="196" width="1200" height="15" fill="#1c0307"/><rect y="196" width="1200" height="4" fill="#d94a55"/>
+<path d="M0 34 1200 34 1200 104 0 104z" fill="#14090b"/><path d="M0 98h1200v7H0z" fill="#c4091a"/>
+<g fill="#fff"><g id="fl"><rect x="150" y="58" width="150" height="20"/></g><use href="#fl" x="250"/><use href="#fl" x="500"/><use href="#fl" x="750"/></g>
+<path d="M150 78H300L470 420H20zM400 78H550L640 420H330zM650 78H800L870 420H560zM900 78H1050L1180 420H730z" fill="url(#bm)"/>
+<rect y="318" width="1200" height="30" fill="#f4eeee"/><g fill="#c4091a"><path d="M0 318h170v30H0zM340 318h170v30H340zM690 318h170v30H690zM1030 318h170v30h-170z"/></g>
+<rect y="348" width="1200" height="282" fill="url(#gr)"/>
+<path d="M330 348H440L300 630H60zM550 348H650L700 630H500zM760 348H870L1140 630H900z" fill="#fff" fill-opacity=".07"/>
+<g fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".9"><path d="M0 366H1200M385 366 330 416H870L815 366M190 366 40 520H1160L1010 366"/><path d="M450 520C500 556 700 556 750 520"/></g>
+<ellipse cx="600" cy="452" rx="7" ry="3.4" fill="#fff"/>
+<path d="M476 262H724V366H476z" fill="url(#nt)"/><path d="M473 368V260H727V368" fill="none" stroke="#fff" stroke-width="8"/></svg>`;
+
+function home(){
+  const A=all(),lead=A.find(a=>LEAD&&norm(a.u)===norm(LEAD))||A.find(a=>a.c==='경기'&&a.s)||A[0],used=new Set([lead]);
+  const latest=A.filter(a=>a!==lead).slice(0,6);latest.forEach(a=>used.add(a));
+  const pick=(c,n)=>{const f=A.filter(a=>a.c===c&&!used.has(a)),r=f.length>=3?f:A.filter(a=>a.c===c&&a!==lead),b=r.slice(0,n+3).find(a=>a.s&&!a.r)||r.find(a=>a.s)||r[0];return b?[b,...r.filter(a=>a!==b)].slice(0,n):[]};
+  const g=gs[0],hm=a=>/T\d/.test(a.d)?a.d.slice(11,16):a.l.replace('월 ','.').replace('일','');
+  const tr=()=>{const p=pick('이적',8),x=p.slice(1).find(a=>a.s),l=[p[0],x].filter(Boolean),o=p.filter(a=>!l.includes(a)),n=Math.ceil(o.length/2);return [l,o.slice(0,n),o.slice(n)].map((c,i)=>`<div>${c.map((a,j)=>i?item(a):`<article class="it${j?'':' big'}"><h3>${ttl(a)}</h3><p class="s">${esc(a.s)}</p>${meta(a)}</article>`).join('')}</div>`).join('')};
+  const col=(c,h)=>`<section>${head(c,h)}${pick(c,4).map((a,i)=>item(a,!i)).join('')}</section>`;
+  $('main').innerHTML=`<div class="in front"><article class="lead"><a class="pic" href="${g.u}" aria-label="최근 경기 ${g.t[0].join(' ')}, ${g.t[1].join(' ')}. 경기 리포트 보기">${SCENE}<div class="board"><p>경기 종료 · ${g.d}</p><div class="sc"><span>${g.t[0][0]}</span><b><span style="padding:0">${g.t[0][1]}</span><span style="padding:0">${g.t[1][1]}</span></b><span>${g.t[1][0]}</span></div></div></a>
+<h2>${ttl(lead)}</h2>${lead.s?`<p class="s">${esc(lead.s)}</p>`:''}${meta(lead,{c:1})}</article>
+<section>${head('최신 뉴스','all')}<ul class="tl">${latest.map(a=>`<li><time>${hm(a)}</time><div><h3>${ttl(a)}</h3>${meta(a)}</div></li>`).join('')}</ul></section></div>
+<section class="tint"><div class="in">${head('이적','transfer')}<div class="wide">${tr()}</div></div></section>
+<div class="in cols">${col('감독·선수','people')}${col('경기','match')}${col('구단','club')}</div>`;
 }
-$('q').oninput=e=>{v.q=e.target.value;msg='';draw()};
-const refocus=s=>document.querySelector(s)?.focus();
-$('cats').onclick=e=>{const b=e.target.closest('button');if(b){v.c=b.dataset.c;msg='';draw();refocus(`[data-c="${v.c}"]`)}};
-$('langs').onclick=e=>{const b=e.target.closest('button');if(b){v.g=b.dataset.g;msg='';draw();refocus(`[data-g="${v.g}"]`)}};
-$('list').onclick=e=>{const b=e.target.closest('.k');if(!b)return;const u=b.dataset.u;saved=saved.includes(u)?saved.filter(x=>x!==u):[...saved,u];put('mu.saved',saved);draw();refocus(`[data-u="${CSS.escape(u)}"]`)};
+function list(id,name){
+  const s=q.trim().toLowerCase();
+  const rows=all().filter(a=>(s||id==='all'||(id==='saved'?saved.includes(norm(a.u)):a.c===name))&&(!lang||a.g===lang)&&(!s||[a.t,a.k,a.s,a.p].join(' ').toLowerCase().includes(s)));
+  $('main').innerHTML=`<div class="in"><div class="lh"><h2>${s?`‘${esc(q.trim())}’ 검색 결과`:name}<span>${rows.length}건</span></h2><div class="lang" role="group" aria-label="기사 언어">${LANGS.map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===lang}">${n}</button>`).join('')}</div></div><div class="rows">`
+  +(rows.map(a=>`<article><div class="d">${esc(a.l)}<span>${esc(a.c)}</span></div><div><h3>${ttl(a)}</h3>${a.k&&a.k!==a.t?`<p class="o" lang="en">${esc(a.t)}</p>`:''}${a.s?`<p class="s">${esc(a.s)}</p>`:''}${meta(a,{d:0})}</div></article>`).join('')
+  ||`<p class="none">${id==='saved'&&!s&&!saved.length?'아직 저장한 기사가 없습니다. 기사 옆의 책갈피를 누르면 여기에 모입니다.':'조건에 맞는 기사가 없습니다. 다른 검색어나 언어를 골라 보세요.'}</p>`)+'</div></div>';
+}
+function draw(){
+  const [id,name]=view();
+  $('nav').innerHTML=VIEWS.map(([i,n])=>`<a href="#${i}"${i===id&&!q.trim()?' aria-current="page"':''}>${n}</a>`).join('');
+  id==='home'&&!q.trim()?home():list(id,name);
+}
+addEventListener('hashchange',()=>{q='';$('q').value='';lang='';draw();const c=document.querySelector('nav [aria-current]');if(c)$('nav').scrollLeft=c.offsetLeft-$('nav').offsetLeft-60;if(scrollY>160)scrollTo(0,0)});
+$('q').oninput=e=>{q=e.target.value;draw()};
+$('main').onclick=e=>{
+  const g=e.target.closest('[data-g]');if(g){lang=g.dataset.g;draw();document.querySelector(`[data-g="${lang}"]`)?.focus();return}
+  const b=e.target.closest('[data-u]');if(!b)return;const u=b.dataset.u;
+  saved=saved.includes(u)?saved.filter(x=>x!==u):[...saved,u];put('mu.saved',saved);draw();document.querySelector(`[data-u="${CSS.escape(u)}"]`)?.focus();
+};
+addEventListener('claude:export',e=>e.detail.setRows('#main',all().map(a=>({날짜:a.l,분야:a.c,매체:a.p,제목:a.k||a.t,원제목:a.t,요약:a.s,'미확인 보도':a.r?'예':'',저장:saved.includes(norm(a.u))?'예':'',주소:a.u}))));
 draw();
 
-const say=t=>{msg=t;$('st').textContent=t};
+const say=t=>{$('st').innerHTML=`<div class="in">${esc(t)}</div>`};
 const day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 async function fetchNew(sample){
   const b=$('more');b.disabled=true;b.textContent='찾는 중';say('Claude가 새 기사를 찾고 있습니다. 1분 정도 걸릴 수 있습니다.');
@@ -176,11 +288,11 @@ JSON 배열만 답하세요. 각 항목: {"title":"원제목","ko":"영어 기�
     for(const x of items){
       const n=norm(x?.url);if(!n||!src.has(n)||have.has(n)||!x.title)continue;have.add(n);
       const ok=/^\d{4}-\d\d-\d\d$/.test(x.date)&&x.date<=today;
-      add.push({d:(ok?x.date:today)+'T23:59',l:ok?`${+x.date.slice(5,7)}월 ${+x.date.slice(8)}일`:U,c:CATS.slice(1,5).includes(x.cat)?x.cat:'구단',g:x.lang==='ko'?'ko':'en',p:String(x.source||new URL(x.url).host),t:String(x.title),k:x.lang==='ko'?'':String(x.ko||''),s:String(x.summary||''),u:x.url,r:x.rumor===true?1:0,n:1});
+      add.push({d:(ok?x.date:today)+'T23:59',l:ok?`${+x.date.slice(5,7)}월 ${+x.date.slice(8)}일`:U,c:CATS.includes(x.cat)?x.cat:'구단',g:x.lang==='ko'?'ko':'en',p:String(x.source||new URL(x.url).host),t:String(x.title),k:x.lang==='ko'?'':String(x.ko||''),s:String(x.summary||''),u:x.url,r:x.rumor===true?1:0,n:1});
     }
     if(add.length){
       extra=[...add,...extra.map(a=>({...a,n:0}))].slice(0,80);put('mu.extra',extra);
-      v={c:'전체',g:'',q:''};$('q').value='';msg=`새 기사 ${add.length}건을 추가했습니다.`;draw();
+      q='';$('q').value='';say(`새 기사 ${add.length}건을 추가했습니다.`);draw();
     }else say('새로 추가할 기사를 찾지 못했습니다. 잠시 뒤 다시 시도해 보세요.');
   }catch(e){
     say(e?.code==='rate_limited'?'사용 한도에 닿았습니다. 잠시 뒤 다시 시도해 주세요.':e?.code==='not_granted'?'권한을 허용해야 새 기사를 불러올 수 있습니다.':'새 기사를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
