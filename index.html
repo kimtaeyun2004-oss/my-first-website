@@ -388,7 +388,7 @@ function roll(el,to){if(!el)return;to=String(to);const old=el.dataset.roll??el.t
   const a=old.replace(/\D/g,''),D=to.replace(/\D/g,'').length;let k=0;el.innerHTML=`<span class="mo-sr">${esc(to)}</span><span class="mo-roll" aria-hidden="true">${[...to].map(c=>{if(!/\d/.test(c))return`<i>${esc(c)}</i>`;const p=+(a[a.length-D+k++]??0),n=+c,s=p<=n?Array.from({length:n-p+1},(_,j)=>p+j):Array.from({length:10-p+n+1},(_,j)=>(p+j)%10);return`<i data-n="${s.length-1}">${s.join('<br>')}</i>`}).join('')}</span>`;
   el.querySelectorAll('[data-n]').forEach((i,j)=>{if(+i.dataset.n)i.animate([{transform:'none'},{transform:`translateY(-${i.dataset.n*1.2}em)`}],{duration:480+j*45,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})});el._r=setTimeout(()=>{el._r=0;el.textContent=to},620+D*45)}
 /** 다시 그린 칸의 숫자를 key 로 기억한 앞 값에서 굴린다 */
-const rollFrom=(el,key,first=true)=>{if(!el)return;const t=el.textContent,o=was('r:'+key,t);if(o!==undefined&&o!==t){el.dataset.roll=o;roll(el,t)}else if(o===undefined&&first&&/\d/.test(t)){el.dataset.roll=t.replace(/\d/g,'0');roll(el,t)}};
+const rollFrom=(el,key,first=true)=>{if(!el)return;const t=el._r?el.dataset.roll:el.textContent,o=was('r:'+key,t);if(o!==undefined&&o!==t){el.dataset.roll=o;roll(el,t)}else if(o===undefined&&first&&/\d/.test(t)){el.dataset.roll=t.replace(/\d/g,'0');roll(el,t)}};
 // 30
 function busy(b,on,text){if(!b)return;if(on){b._t??=b.innerHTML;b.disabled=true;b.setAttribute('aria-busy','true');b.classList.add('mo-busy');b.innerHTML=SPIN+`<span>${esc(text||b.textContent)}</span>`}else if(b._t!==undefined){b.innerHTML=b._t;b._t=undefined;b.disabled=false;b.removeAttribute('aria-busy');b.classList.remove('mo-busy')}}
 // 33, 36
